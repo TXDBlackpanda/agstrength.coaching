@@ -613,3 +613,7 @@ nav.nav-overlay.scrolled {
 @media (min-width: 900px) {
     .nav-overlay ~ .hero { padding-top: 168px; }
 }
+
+/* ── Einzelne Preiskarte ── */
+.pricing-cards:has(> .pricing-card:only-child) .p-price { margin-bottom: 24px; }
+.pricing-cards:has(> .pricing-card:only-child) + .pricing-note { text-align: left; }
