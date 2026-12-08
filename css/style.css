@@ -588,3 +588,28 @@ a.back-link { color: #888; }
 @media (min-width: 900px) {
     .top-bar { padding: 6px var(--gutter); font-size: 11px; gap: 22px; }
 }
+
+/* ── Startseite: transparente Navigation über dem Startbild ── */
+nav.nav-overlay {
+    position: fixed; left: 0; right: 0; top: 0;
+    background: transparent; border-bottom: 1px solid transparent;
+    transition: background .25s, border-color .25s;
+}
+nav.nav-overlay.scrolled {
+    background: rgba(10,10,10,.92);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-bottom-color: rgba(255,255,255,.08);
+}
+.nav-overlay .logo-name { color: var(--white); }
+.nav-overlay .logo-sub { color: rgba(255,255,255,.6); }
+.nav-overlay .logo-slash { color: rgba(255,255,255,.3); }
+.nav-overlay .nav-tab { color: rgba(255,255,255,.7); }
+.nav-overlay .nav-tab:hover, .nav-overlay .nav-tab.active { color: var(--white); border-bottom-color: var(--white); }
+.nav-overlay .nav-tab:hover { border-bottom-color: transparent; }
+.nav-overlay .hamburger span { background: var(--white); }
+.nav-overlay .nav-cta { background: var(--white); color: var(--black); border-color: var(--white); }
+.nav-overlay .nav-cta:hover { background: transparent; color: var(--white); }
+.nav-overlay + .mobile-menu + .hero, .nav-overlay ~ .hero { min-height: 100vh; min-height: 100svh; padding-top: 110px; }
+@media (min-width: 900px) {
+    .nav-overlay ~ .hero { padding-top: 168px; }
+}

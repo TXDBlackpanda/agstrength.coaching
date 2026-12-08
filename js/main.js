@@ -60,3 +60,12 @@ function closeMenu() {
 document.getElementById('mobileMenu').addEventListener('click', function(e) {
     if (e.target === this) closeMenu();
 });
+
+// ── NAV: Hintergrund beim Scrollen (Startseite) ──
+(function () {
+    const nav = document.querySelector('nav.nav-overlay');
+    if (!nav) return;
+    const update = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+})();
