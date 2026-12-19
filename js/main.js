@@ -86,6 +86,9 @@ document.getElementById('mobileMenu').addEventListener('click', function(e) {
             calLink: box.getAttribute('data-cal-link'),
             config: { layout: "month_view", theme: "light" }
         });
+        Cal.ns.erstgespraech("on", { action: "linkReady", callback: function () {
+            var l = box.querySelector('.booking-loading'); if (l) l.remove();
+        } });
         Cal.ns.erstgespraech("ui", {
             theme: "light",
             hideEventTypeDetails: false,
