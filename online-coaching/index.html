@@ -46,7 +46,7 @@
             <a class="nav-tab" href="/ernaehrungsberatung/">Ernährungsberatung</a>
             <a class="nav-tab active" href="/online-coaching/" aria-current="page">Online Coaching</a>
         </div>
-        <a href="#kontakt" class="nav-cta">Kostenloses Erstgespräch</a>
+        <a href="#termin" class="nav-cta">Kostenloses Erstgespräch</a>
         <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Menü öffnen">
             <span></span><span></span><span></span>
         </button>
@@ -61,7 +61,7 @@
     <a href="/ernaehrungsberatung/">Ernährungsberatung</a>
     <a href="/online-coaching/">Online Coaching</a>
     <a href="/#faq" onclick="closeMenu()">FAQ</a>
-    <a href="#kontakt" onclick="closeMenu()" class="menu-cta">Erstgespräch vereinbaren</a>
+    <a href="#termin" onclick="closeMenu()" class="menu-cta">Erstgespräch vereinbaren</a>
 </div>
 
 <main>
@@ -122,6 +122,20 @@
 <section class="contact-sec section" id="kontakt">
     <div class="section-lbl">Kontakt</div>
     <div class="section-title">Starte jetzt</div>
+    <div class="booking" id="termin">
+        <div class="booking-head">
+            <h3 class="booking-title">Termin direkt buchen</h3>
+            <p class="booking-text">Wähl dir einen freien Termin für dein kostenloses Erstgespräch aus. Du siehst nur Zeiten, an denen ich wirklich Zeit habe.</p>
+        </div>
+        <div class="booking-frame" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2j7oyIMwjdlaHImhJqCiZPArREorKaboPMbGKy8liVzZzmLISXJWnMuFDza8cGM2TBZ0DsguTw?gv=true">
+            <div class="booking-consent">
+                <button type="button" class="btn btn-black booking-load">Kalender anzeigen</button>
+                <p>Der Kalender wird von Google geladen. Mit dem Klick wird deine IP-Adresse an Google übermittelt. Mehr in der <a href="/datenschutz.html#terminbuchung">Datenschutzerklärung</a>.</p>
+                <a class="booking-ext" href="https://calendar.app.google/8hEEAT68pBkC7Z1NA" target="_blank" rel="noopener">Oder Buchungsseite in neuem Tab öffnen →</a>
+            </div>
+        </div>
+    </div>
+    <div class="contact-or"><span>Oder schreib mir eine Nachricht</span></div>
     <form class="contact-form" onsubmit="handleSubmit(event)" novalidate>
         <input type="hidden" name="access_key" value="2bad99c6-6e78-4601-b897-91cc962143d2">
         <input type="hidden" name="subject" value="Neue Anfrage über agstrength.de (Online Coaching)">
@@ -188,7 +202,7 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
         Anrufen
     </a>
-    <a href="#kontakt" class="sticky-contact">Erstgespräch</a>
+    <a href="#termin" class="sticky-contact">Erstgespräch</a>
 </div>
 
 <script src="/js/main.js"></script>

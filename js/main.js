@@ -69,3 +69,17 @@ document.getElementById('mobileMenu').addEventListener('click', function(e) {
     update();
     window.addEventListener('scroll', update, { passive: true });
 })();
+
+// Terminbuchung: Google-Kalender erst nach Klick laden (Datenschutz)
+document.querySelectorAll('.booking-frame').forEach(function (box) {
+    var btn = box.querySelector('.booking-load');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = box.getAttribute('data-src');
+        f.title = 'Termin für das kostenlose Erstgespräch buchen';
+        f.loading = 'lazy';
+        box.innerHTML = '';
+        box.appendChild(f);
+    });
+});
