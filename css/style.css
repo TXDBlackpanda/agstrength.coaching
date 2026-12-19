@@ -48,7 +48,8 @@ nav {
     cursor: pointer; flex-shrink: 0; padding-right: 4px;
     user-select: none;
 }
-.logo-wrap:hover .logo-name { opacity: 0.7; transition: opacity .15s; }
+.logo-wrap:hover .logo-name, .logo-wrap:hover .logo-mark { opacity: 0.7; transition: opacity .15s; }
+.logo-mark { width: 44px; height: auto; flex-shrink: 0; display: block; color: var(--black); }
 .logo-name {
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 19px; font-weight: 800; letter-spacing: 0.1em;
@@ -373,7 +374,7 @@ nav {
 
 /* ── FOOTER ── */
 footer { background: var(--black); color: var(--white); padding: 64px 24px 36px; }
-.footer-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
+.footer-logo { display: flex; align-items: center; gap: 14px; font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
 .footer-desc { font-size: 13.5px; color: #666; line-height: 1.75; margin-bottom: 48px; }
 .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 24px; margin-bottom: 52px; }
 .footer-col-title { font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: #555; font-weight: 600; margin-bottom: 14px; }
@@ -600,7 +601,7 @@ nav.nav-overlay.scrolled {
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     border-bottom-color: rgba(255,255,255,.08);
 }
-.nav-overlay .logo-name { color: var(--white); }
+.nav-overlay .logo-name, .nav-overlay .logo-mark { color: var(--white); }
 .nav-overlay .logo-sub { color: rgba(255,255,255,.6); }
 .nav-overlay .logo-slash { color: rgba(255,255,255,.3); }
 .nav-overlay .nav-tab { color: rgba(255,255,255,.7); }
@@ -617,3 +618,6 @@ nav.nav-overlay.scrolled {
 /* ── Einzelne Preiskarte ── */
 .pricing-cards:has(> .pricing-card:only-child) .p-price { margin-bottom: 24px; }
 .pricing-cards:has(> .pricing-card:only-child) + .pricing-note { text-align: left; }
+
+.footer-logo .logo-mark { width: 52px; color: var(--white); }
+@media (min-width: 900px) { .logo-mark { width: 50px; } }

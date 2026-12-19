@@ -6,6 +6,7 @@
     <title>Datenschutz | AG Strength</title>
     <meta name="robots" content="noindex, follow">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/icons/logo-mark.svg" type="image/svg+xml">
     <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link href="/fonts/fonts.css" rel="stylesheet">
@@ -17,7 +18,8 @@
 
         nav { background: var(--white); border-bottom: 1px solid #eae8e2; }
         .nav-top { padding: 0 24px; height: 62px; display: flex; align-items: center; max-width: 760px; margin: 0 auto; }
-        .logo { text-decoration: none; }
+        .logo { text-decoration: none; display: flex; align-items: center; gap: 12px; }
+        .logo-mark { width: 42px; height: auto; flex-shrink: 0; color: var(--black); }
         .logo-name {
             font-family: 'Barlow Condensed', sans-serif; font-size: 19px; font-weight: 800;
             letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.1; display: block;
@@ -57,9 +59,9 @@
 
 <nav>
     <div class="nav-top">
-        <a class="logo" href="/">
+        <a class="logo" href="/" aria-label="AG Strength – Startseite"><svg class="logo-mark" viewBox="-3.5 -3.5 173 107" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><polygon points="57.74,0 65.82,14 49.65,14"/><polygon points="0,100 16.17,100 65.82,14 49.65,14"/><polygon points="49.65,14 65.82,14 115.47,100 99.3,100"/><polygon points="19.05,67 96.42,67 102.88,78.2 12.59,78.2"/><polygon points="57.74,0 166,0 157.92,14 49.65,14"/><polygon points="91.22,86 166,86 166,100 99.3,100"/><polygon points="152,50 166,50 166,100 152,100"/><polygon points="120,50 166,50 166,64 120,64"/></g></svg><span>
             <span class="logo-name">AG Strength</span>
-            <span class="logo-sub">Personal Training</span>
+            <span class="logo-sub">Personal Training</span></span>
         </a>
     </div>
 </nav>
