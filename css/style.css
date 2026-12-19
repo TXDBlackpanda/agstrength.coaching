@@ -634,3 +634,12 @@ nav.nav-overlay.scrolled {
 .booking-loading { padding: 60px 24px; text-align: center; font-size: 13px; color: #888; letter-spacing: 0.08em; }
 .booking-loading:has(+ cal-inline[loading="done"]) { display: none; }
 @media (min-width: 900px) { .booking { max-width: 1100px; } .booking-head { max-width: 760px; } }
+
+/* ── Kontaktbereich zentriert ── */
+.contact-sec .section-lbl { justify-content: center; }
+.contact-sec .section-title { text-align: center; margin-left: auto; margin-right: auto; }
+.contact-sec .booking, .contact-sec .contact-or, .contact-sec .contact-form { margin-left: auto; margin-right: auto; }
+.contact-sec .booking-head { text-align: center; margin-left: auto; margin-right: auto; }
+@media (min-width: 900px) {
+    .contact-sec .booking, .contact-sec .contact-or, .contact-sec .contact-form { max-width: 1000px; }
+}
