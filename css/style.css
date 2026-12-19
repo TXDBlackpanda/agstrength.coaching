@@ -633,3 +633,4 @@ nav.nav-overlay.scrolled {
 .booking-frame.is-loaded { background: var(--white); min-height: 520px; padding: 8px 0; overflow: hidden; }
 .booking-loading { padding: 60px 24px; text-align: center; font-size: 13px; color: #888; letter-spacing: 0.08em; }
 .booking-loading:has(+ cal-inline[loading="done"]) { display: none; }
+@media (min-width: 900px) { .booking { max-width: 1100px; } .booking-head { max-width: 760px; } }
