@@ -45,7 +45,7 @@ nav {
 }
 .logo-wrap {
     display: flex; align-items: center; gap: 10px;
-    cursor: pointer; flex-shrink: 0; padding-right: 4px;
+    cursor: pointer; flex-shrink: 0; padding-right: 28px;
     user-select: none;
 }
 .logo-wrap:hover .logo-name, .logo-wrap:hover .logo-mark { opacity: 0.7; transition: opacity .15s; }
@@ -58,11 +58,6 @@ nav {
 .logo-sub {
     font-size: 9.5px; letter-spacing: 0.25em;
     font-weight: 400; display: block; color: #888;
-}
-.logo-slash {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 22px; font-weight: 300; color: #ccc;
-    margin: 0 6px; display: flex; align-items: center;
 }
 
 .nav-tabs {
@@ -95,7 +90,6 @@ nav {
 @media (max-width: 700px) {
     .nav-tabs { display: none; }
     .hamburger { display: flex; }
-    .logo-slash { display: none; }
 }
 
 /* ── MOBILE MENU ── */
@@ -603,7 +597,6 @@ nav.nav-overlay.scrolled {
 }
 .nav-overlay .logo-name, .nav-overlay .logo-mark { color: var(--white); }
 .nav-overlay .logo-sub { color: rgba(255,255,255,.6); }
-.nav-overlay .logo-slash { color: rgba(255,255,255,.3); }
 .nav-overlay .nav-tab { color: rgba(255,255,255,.7); }
 .nav-overlay .nav-tab:hover, .nav-overlay .nav-tab.active { color: var(--white); border-bottom-color: var(--white); }
 .nav-overlay .nav-tab:hover { border-bottom-color: transparent; }
