@@ -43,15 +43,116 @@
     "@type": "PostalAddress",
     "addressLocality": "Stuttgart",
     "addressRegion": "Baden-Württemberg",
-    "addressCountry": "DE"
+    "addressCountry": "DE",
+    "postalCode": "70619"
   },
-  "areaServed": "Stuttgart",
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Stuttgart"
+    },
+    {
+      "@type": "Country",
+      "name": "Deutschland"
+    }
+  ],
   "founder": {
     "@type": "Person",
-    "name": "Aaron Gasparotto"
+    "name": "Aaron Gasparotto",
+    "jobTitle": "Personal Trainer",
+    "award": "Bayerischer Meister im Powerlifting (Gewichtsklasse)"
   },
   "sameAs": [
     "https://www.instagram.com/agstrength_coaching"
+  ],
+  "@id": "https://agstrength.de/#business",
+  "priceRange": "50–199 €",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Angebote",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Personal Training",
+          "url": "https://agstrength.de/personal-training/"
+        },
+        "price": "50",
+        "priceCurrency": "EUR",
+        "description": "1:1 Personal Training, 50 € pro Stunde"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Online Coaching",
+          "url": "https://agstrength.de/online-coaching/"
+        },
+        "price": "199",
+        "priceCurrency": "EUR",
+        "description": "199 € pro Monat, 6 Monate Laufzeit"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Ernährungsberatung",
+          "url": "https://agstrength.de/ernaehrungsberatung/"
+        },
+        "price": "50",
+        "priceCurrency": "EUR",
+        "description": "Ernährungsanalyse und Plan, einmalig 50 €"
+      }
+    ]
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bietest du auch Online Coaching an?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja! Du bekommst einen individuellen Trainings- und Ernährungsplan über meine Coaching-App, einen monatlichen Video-Call und WhatsApp Support 7 Tage die Woche."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Muss ich schon fit sein, um bei dir zu starten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein, absolut nicht! Ich begleite Menschen aller Fitnessstufen, vom kompletten Anfänger bis zum fortgeschrittenen Athleten. Und ich habe ein kleines Talent dafür, Menschen für den Sport zu begeistern, auch die, die bisher wenig damit anfangen konnten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bietest du ein kostenloses Erstgespräch an?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, das Erstgespräch ist komplett kostenlos und unverbindlich. Wir reden über deine Ziele und schauen, welches Angebot am besten zu dir passt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wo findet das Training statt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das Training findet in Stuttgart statt. Bist du bereits in einem Fitnessstudio angemeldet, können wir dort trainieren, sofern das Studio externe Trainer erlaubt. Alternativ trainieren wir in einem der öffentlichen Calisthenics-Parks, perfekt zum Beispiel, wenn du deinen ersten Muscle-up lernen willst. Beim Online Coaching trainierst du von überall: zuhause, im Hotel, im Urlaub oder in deinem Fitnessstudio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie lange dauert es, bis ich Ergebnisse sehe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Viele Klienten spüren erste Veränderungen nach 3–4 Wochen. Sichtbare Ergebnisse zeigen sich typischerweise nach 6–8 Wochen, wenn Training und Ernährung konsequent umgesetzt werden."
+      }
+    }
   ]
 }
     </script>
