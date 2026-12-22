@@ -375,8 +375,8 @@ footer { background: var(--black); color: var(--white); padding: 64px 24px 36px;
 .footer-col a, .footer-col p { display: block; color: #999; font-size: 14px; margin-bottom: 9px; line-height: 1.5; cursor: pointer; }
 .footer-col a:hover { color: var(--white); }
 .footer-bottom { border-top: 1px solid #181818; padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-.footer-bottom p, .footer-bottom a { font-size: 12px; color: #444; }
-.footer-bottom a:hover { color: #777; }
+.footer-bottom p, .footer-bottom a { font-size: 12px; color: #b5b5b5; }
+.footer-bottom a:hover { color: #fff; }
 .footer-bottom-links { display: flex; gap: 16px; }
 
 /* ── STICKY BAR ── */
