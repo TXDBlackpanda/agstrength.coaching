@@ -652,3 +652,4 @@ nav.nav-overlay.scrolled {
 .service-price { font-weight: 600; font-size: 18px; margin-bottom: 14px; }
 .service-price small { font-weight: 400; font-size: 14px; }
 @media (min-width: 900px) { .facts { padding: 40px var(--gutter); } .facts ul { grid-template-columns: repeat(4, 1fr); } .facts strong { font-size: 30px; } }
+@media (min-width: 1100px) { .facts ul { grid-template-columns: repeat(4, auto); justify-content: space-between; } .facts strong { white-space: nowrap; } }
