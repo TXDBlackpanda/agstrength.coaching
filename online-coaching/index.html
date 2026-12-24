@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Online Coaching – Training & Ernährung | AG Strength</title>
-    <meta name="description" content="Online Coaching mit Aaron: individueller Trainings- und Ernährungsplan per App, monatlicher Video-Call und WhatsApp-Support. Ab 200 € pro Monat, monatlich kündbar.">
+    <meta name="description" content="Online Coaching und Hybrid Coaching mit Aaron: Trainings- und Ernährungsplan per App, monatlicher Video-Call, optional Personal Training in Stuttgart. Ab 200 €.">
     <link rel="canonical" href="https://agstrength.de/online-coaching/">
     <meta name="theme-color" content="#0a0a0a">
 
@@ -24,10 +24,11 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
 
+    <link rel="preload" href="/img/aaron-kettlebell-stand.webp" as="image" type="image/webp" fetchpriority="high">
     <link rel="preload" href="/fonts/barlow-condensed-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/barlow-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css">
-    <link rel="stylesheet" href="/css/style.css?v=10">
+    <link rel="stylesheet" href="/css/style.css?v=12">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -103,7 +104,7 @@
             <a class="nav-tab" href="/ernaehrungsberatung/">Ernährungsberatung</a>
         </div>
         <a href="#termin" class="nav-cta">Kostenloses Erstgespräch</a>
-        <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Menü öffnen">
+        <button class="hamburger" type="button" onclick="openMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
             <span></span><span></span><span></span>
         </button>
     </div>
@@ -133,48 +134,47 @@
 
 <div class="includes-section">
     <div class="section-lbl">Leistungsumfang</div>
-    <div class="section-title">Was erwartet dich?</div>
+    <h2 class="section-title">Was erwartet dich?</h2>
     <div class="includes-grid">
         <div class="include-item">
             <div class="include-icon">📱</div>
-            <div><div class="include-title">Individueller Trainings- &amp; Ernährungsplan</div><div class="include-text">Egal ob Gym, Zuhause oder Hotel. Über meine Coaching-App immer griffbereit auf deinem Handy.</div></div>
+            <div><h3 class="include-title">Individueller Trainings- &amp; Ernährungsplan</h3><div class="include-text">Egal ob Gym, Zuhause oder Hotel. Über meine Coaching-App immer griffbereit auf deinem Handy.</div></div>
         </div>
         <div class="include-item">
             <div class="include-icon">📹</div>
-            <div><div class="include-title">Monatlicher Video-Call</div><div class="include-text">Einmal im Monat sprechen wir per Video über deine Fortschritte, Fragen und nächste Schritte.</div></div>
+            <div><h3 class="include-title">Monatlicher Video-Call</h3><div class="include-text">Einmal im Monat sprechen wir per Video über deine Fortschritte, Fragen und nächste Schritte.</div></div>
         </div>
         <div class="include-item">
             <div class="include-icon">🔄</div>
-            <div><div class="include-title">Laufende Plan-Anpassung</div><div class="include-text">Dein Plan wird regelmäßig angepasst, damit du immer die passende Herausforderung hast.</div></div>
+            <div><h3 class="include-title">Laufende Plan-Anpassung</h3><div class="include-text">Dein Plan wird regelmäßig angepasst, damit du immer die passende Herausforderung hast.</div></div>
         </div>
         <div class="include-item">
             <div class="include-icon">💬</div>
-            <div><div class="include-title">WhatsApp Support</div><div class="include-text">Fragen, Check-ins, Fortschrittsfotos: Ich bin für dich da, 7 Tage die Woche per WhatsApp.</div></div>
+            <div><h3 class="include-title">WhatsApp Support</h3><div class="include-text">Fragen, Check-ins, Fortschrittsfotos: Ich bin für dich da, 7 Tage die Woche per WhatsApp.</div></div>
         </div>
     </div>
 </div>
 
 <section class="section pricing">
     <div class="section-lbl">Preise</div>
-    <div class="section-title">Deine Pakete</div>
+    <h2 class="section-title">Deine Pakete</h2>
     <div class="pricing-cards">
         <div class="pricing-card featured">
             <div class="p-badge">Monatlich kündbar</div>
-            <div class="p-name">Online Coaching</div>
+            <h3 class="p-name">Online Coaching</h3>
             <div class="p-price">200 € <span>/ Monat</span></div>
             <div class="p-vat">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</div>
             <ul class="p-features">
-                <li>Monatlicher Video-Call</li>
-                <li>Monatliche Beratung</li>
+                <li>Monatlicher Video-Call zu Fortschritt, Fragen und nächsten Schritten</li>
                 <li>Regelmäßige Fortschritts-Checks</li>
                 <li>Neuer Trainingsplan alle 4 Wochen</li>
                 <li>WhatsApp Support, 7 Tage die Woche</li>
             </ul>
             <a href="#kontakt" class="btn btn-black" style="display:block;">Jetzt anfragen</a>
         </div>
-        <div class="pricing-card featured">
+        <div class="pricing-card featured" id="hybrid">
             <div class="p-badge">Monatlich kündbar</div>
-            <div class="p-name">Hybrid Coaching</div>
+            <h3 class="p-name">Hybrid Coaching</h3>
             <div class="p-price">300 € <span>/ Monat</span></div>
             <div class="p-vat">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</div>
             <ul class="p-features">
@@ -189,11 +189,12 @@
 
 <section class="contact-sec section" id="kontakt">
     <div class="section-lbl">Kontakt</div>
-    <div class="section-title">Starte jetzt</div>
+    <h2 class="section-title">Starte jetzt</h2>
     <div class="booking" id="termin">
         <div class="booking-head">
             <h3 class="booking-title">Termin direkt buchen</h3>
-            <p class="booking-text">Wähl dir einen freien Termin für dein kostenloses Erstgespräch aus. Du siehst nur Zeiten, an denen ich wirklich Zeit habe.</p>
+            <p class="booking-lead">Das Erstgespräch ist ein unverbindliches, kostenloses Video-Gespräch. Wir sprechen über deine Ziele, deinen Alltag und welches Angebot zu dir passt. Danach entscheidest du in Ruhe.</p>
+            <p class="booking-text">Wähl dir einen freien Termin aus. Du siehst nur Zeiten, an denen ich wirklich Zeit habe.</p>
         </div>
         <div class="booking-frame" id="cal-inline" data-cal-link="aaron-gasparotto-txfknw/kostenloses-erstgesprach">
             <div class="booking-consent">
@@ -212,19 +213,19 @@
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-success">Vielen Dank! Ich melde mich so schnell wie möglich bei dir. 💪</div>
         <div class="form-error">Das hat leider nicht geklappt. Schreib mir bitte direkt per <a href="https://wa.me/491782321256" target="_blank" rel="noopener">WhatsApp</a> oder an <a href="mailto:kontakt@agstrength.de">kontakt@agstrength.de</a>.</div>
-        <div class="form-group"><label>Name *</label><input type="text" name="name" autocomplete="name" placeholder="Dein Name" required></div>
-        <div class="form-group"><label>E-Mail *</label><input type="email" name="email" autocomplete="email" placeholder="deine@email.de" required></div>
-        <div class="form-group"><label>Telefon</label><input type="tel" name="telefon" autocomplete="tel" placeholder="+49 ..."></div>
+        <div class="form-group"><label for="name">Name *</label><input id="name" type="text" name="name" autocomplete="name" placeholder="Dein Name" required></div>
+        <div class="form-group"><label for="email">E-Mail *</label><input id="email" type="email" name="email" autocomplete="email" placeholder="deine@email.de" required></div>
+        <div class="form-group"><label for="telefon">Telefon</label><input id="telefon" type="tel" name="telefon" autocomplete="tel" placeholder="+49 ..."></div>
         <div class="form-group">
-            <label>Gewünschtes Paket</label>
-            <select name="paket">
+            <label for="paket">Gewünschtes Paket</label>
+            <select id="paket" name="paket">
                 <option value="">Bitte wählen …</option>
                 <option>Online Coaching (200 € / Monat)</option>
                 <option>Hybrid Coaching (300 € / Monat)</option>
                 <option>Ich bin noch unsicher, bitte beraten</option>
             </select>
         </div>
-        <div class="form-group"><label>Dein Ziel</label><textarea name="nachricht" placeholder="Was möchtest du durch das Online Coaching erreichen? …"></textarea></div>
+        <div class="form-group"><label for="nachricht">Dein Ziel</label><textarea id="nachricht" name="nachricht" placeholder="Was möchtest du durch das Online Coaching erreichen? …"></textarea></div>
         <p class="form-privacy">Mit dem Absenden werden deine Angaben zur Bearbeitung deiner Anfrage verarbeitet. Mehr dazu in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
         <button type="submit" class="form-submit">Anfrage senden</button>
     </form>
@@ -233,12 +234,13 @@
 
 <footer>
     <div class="footer-logo"><svg class="logo-mark" viewBox="-3.5 -3.5 173 107" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><polygon points="57.74,0 65.82,14 49.65,14"/><polygon points="0,100 16.17,100 65.82,14 49.65,14"/><polygon points="49.65,14 65.82,14 115.47,100 99.3,100"/><polygon points="19.05,67 96.42,67 102.88,78.2 12.59,78.2"/><polygon points="57.74,0 166,0 157.92,14 49.65,14"/><polygon points="91.22,86 166,86 166,100 99.3,100"/><polygon points="152,50 166,50 166,100 152,100"/><polygon points="120,50 166,50 166,64 120,64"/></g></svg><span>AG Strength</span></div>
-    <p class="footer-desc">Personal Training, Online Coaching und Ernährungsberatung in Stuttgart.<br>Individuell, effektiv und nachhaltig.</p>
+    <p class="footer-desc">Personal Training, Online Coaching, Hybrid Coaching und Ernährungsberatung in Stuttgart.<br>Individuell, effektiv und nachhaltig.</p>
     <div class="footer-grid">
         <div class="footer-col">
             <div class="footer-col-title">Leistungen</div>
             <a href="/personal-training/">Personal Training</a>
             <a href="/online-coaching/">Online Coaching</a>
+            <a href="/online-coaching/#hybrid">Hybrid Coaching</a>
             <a href="/ernaehrungsberatung/">Ernährungsberatung</a>
         </div>
         <div class="footer-col">
@@ -256,11 +258,12 @@
         <div class="footer-col">
             <div class="footer-col-title">Social</div>
             <a href="https://www.instagram.com/agstrength_coaching" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=AG+Strength+Coaching+Stuttgart" target="_blank" rel="noopener">Google Bewertungen</a>
             <a href="https://wa.me/491782321256" target="_blank" rel="noopener">WhatsApp</a>
         </div>
     </div>
     <div class="footer-bottom">
-        <p>© 2026 AG Strength · Aaron. Alle Rechte vorbehalten.</p>
+        <p>© 2026 AG Strength · Aaron Gasparotto. Alle Rechte vorbehalten.</p>
         <div class="footer-bottom-links"><a href="/impressum.html">Impressum</a><a href="/agb.html">AGB</a><a href="/datenschutz.html">Datenschutz</a></div>
     </div>
 </footer>
@@ -274,6 +277,6 @@
     <a href="#termin" class="sticky-contact">Erstgespräch</a>
 </div>
 
-<script src="/js/main.js?v=5"></script>
+<script src="/js/main.js?v=8"></script>
 </body>
 </html>

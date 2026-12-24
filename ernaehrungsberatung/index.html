@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ernährungsberatung Stuttgart | AG Strength</title>
-    <meta name="description" content="Individueller Ernährungsplan, Makro- und Kalorienanalyse und Supplement-Beratung, abgestimmt auf dein Training und deinen Alltag. Einmalig 50 €.">
+    <meta name="description" content="Einmalige Ernährungsberatung in Stuttgart: individueller Plan, Makro- und Kalorienanalyse und Supplement-Tipps für Training und Alltag. 50 €.">
     <link rel="canonical" href="https://agstrength.de/ernaehrungsberatung/">
     <meta name="theme-color" content="#0a0a0a">
 
@@ -24,10 +24,11 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
 
+    <link rel="preload" href="/img/ernaehrung-bowl.webp" as="image" type="image/webp" fetchpriority="high">
     <link rel="preload" href="/fonts/barlow-condensed-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/barlow-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css">
-    <link rel="stylesheet" href="/css/style.css?v=10">
+    <link rel="stylesheet" href="/css/style.css?v=12">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,7 +94,7 @@
             <a class="nav-tab active" href="/ernaehrungsberatung/" aria-current="page">Ernährungsberatung</a>
         </div>
         <a href="#termin" class="nav-cta">Kostenloses Erstgespräch</a>
-        <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Menü öffnen">
+        <button class="hamburger" type="button" onclick="openMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
             <span></span><span></span><span></span>
         </button>
     </div>
@@ -123,38 +124,38 @@
 
 <div class="includes-section">
     <div class="section-lbl">Leistungsumfang</div>
-    <div class="section-title">Was erwartet dich?</div>
+    <h2 class="section-title">Was erwartet dich?</h2>
     <div class="includes-grid">
         <div class="include-item">
             <div class="include-icon">🥗</div>
-            <div><div class="include-title">Individueller Ernährungsplan</div><div class="include-text">Kein Einheitsplan, deine Ernährung wird auf deine Ziele, Vorlieben und deinen Alltag abgestimmt. Und keine Sorge: Ich zeige dir, wie du Erfolge erzielst, ohne komplett auf deine Lieblingsleckereien zu verzichten. Über meine Coaching-App hast du außerdem eine Auswahl an Rezepten zum Nachkochen immer griffbereit.</div></div>
+            <div><h3 class="include-title">Individueller Ernährungsplan</h3><div class="include-text">Kein Einheitsplan, deine Ernährung wird auf deine Ziele, Vorlieben und deinen Alltag abgestimmt. Und keine Sorge: Ich zeige dir, wie du Erfolge erzielst, ohne komplett auf deine Lieblingsleckereien zu verzichten. Über meine Coaching-App hast du außerdem eine Auswahl an Rezepten zum Nachkochen immer griffbereit.</div></div>
         </div>
         <div class="include-item">
             <div class="include-icon">⚖️</div>
-            <div><div class="include-title">Für jedes Ziel die richtige Strategie</div><div class="include-text">Egal, ob du Mühe hast, genug zu essen, um Muskeln aufzubauen, oder es dir schwerfällt, beim Abnehmen zu verzichten: Ich habe für beide Seiten praktische Tipps, die im Alltag wirklich funktionieren.</div></div>
+            <div><h3 class="include-title">Für jedes Ziel die richtige Strategie</h3><div class="include-text">Egal, ob du Mühe hast, genug zu essen, um Muskeln aufzubauen, oder es dir schwerfällt, beim Abnehmen zu verzichten: Ich habe für beide Seiten praktische Tipps, die im Alltag wirklich funktionieren.</div></div>
         </div>
         <div class="include-item">
             <div class="include-icon">📊</div>
-            <div><div class="include-title">Makro- &amp; Kalorienanalyse</div><div class="include-text">Du lernst, wie viel du essen sollst, wovon und warum.</div></div>
+            <div><h3 class="include-title">Makro- &amp; Kalorienanalyse</h3><div class="include-text">Du lernst, wie viel du essen sollst, wovon und warum.</div></div>
         </div>
         <div class="include-item">
             <div class="include-icon">💊</div>
-            <div><div class="include-title">Supplement-Beratung</div><div class="include-text">Fundierte Empfehlungen zu sinnvollen Nahrungsergänzungsmitteln. Vieles in der Branche ist nur Marketing und nicht notwendig.</div></div>
+            <div><h3 class="include-title">Supplement-Beratung</h3><div class="include-text">Fundierte Empfehlungen zu sinnvollen Nahrungsergänzungsmitteln. Vieles in der Branche ist nur Marketing und nicht notwendig.</div></div>
         </div>
         <div class="include-item">
             <div class="include-icon">💬</div>
-            <div><div class="include-title">Laufende Begleitung</div><div class="include-text">Unsicher beim Einkaufen, Kochen oder Essengehen? Schreib mir einfach per WhatsApp.</div></div>
+            <div><h3 class="include-title">Umsetzung im Alltag</h3><div class="include-text">Im Analysegespräch klären wir, wie der Plan zu Einkaufen, Kochen und Essengehen passt. Das Paket ist einmalig und enthält keine laufende Coaching-Begleitung.</div></div>
         </div>
     </div>
 </div>
 
 <section class="section pricing">
     <div class="section-lbl">Preise</div>
-    <div class="section-title">Dein Paket</div>
+    <h2 class="section-title">Dein Paket</h2>
     <div class="pricing-cards">
         <div class="pricing-card featured">
             <div class="p-badge">Einmalig</div>
-            <div class="p-name">Ernährungsanalyse &amp; Plan</div>
+            <h3 class="p-name">Ernährungsanalyse &amp; Plan</h3>
             <div class="p-price">50 € <span>einmalig</span></div>
             <div class="p-vat">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</div>
             <ul class="p-features">
@@ -170,11 +171,12 @@
 
 <section class="contact-sec section" id="kontakt">
     <div class="section-lbl">Kontakt</div>
-    <div class="section-title">Starte jetzt</div>
+    <h2 class="section-title">Starte jetzt</h2>
     <div class="booking" id="termin">
         <div class="booking-head">
             <h3 class="booking-title">Termin direkt buchen</h3>
-            <p class="booking-text">Wähl dir einen freien Termin für dein kostenloses Erstgespräch aus. Du siehst nur Zeiten, an denen ich wirklich Zeit habe.</p>
+            <p class="booking-lead">Das Erstgespräch ist ein unverbindliches, kostenloses Video-Gespräch. Wir sprechen über deine Ziele, deinen Alltag und welches Angebot zu dir passt. Danach entscheidest du in Ruhe.</p>
+            <p class="booking-text">Wähl dir einen freien Termin aus. Du siehst nur Zeiten, an denen ich wirklich Zeit habe.</p>
         </div>
         <div class="booking-frame" id="cal-inline" data-cal-link="aaron-gasparotto-txfknw/kostenloses-erstgesprach">
             <div class="booking-consent">
@@ -193,18 +195,18 @@
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-success">Vielen Dank! Ich melde mich so schnell wie möglich bei dir. 💪</div>
         <div class="form-error">Das hat leider nicht geklappt. Schreib mir bitte direkt per <a href="https://wa.me/491782321256" target="_blank" rel="noopener">WhatsApp</a> oder an <a href="mailto:kontakt@agstrength.de">kontakt@agstrength.de</a>.</div>
-        <div class="form-group"><label>Name *</label><input type="text" name="name" autocomplete="name" placeholder="Dein Name" required></div>
-        <div class="form-group"><label>E-Mail *</label><input type="email" name="email" autocomplete="email" placeholder="deine@email.de" required></div>
-        <div class="form-group"><label>Telefon</label><input type="tel" name="telefon" autocomplete="tel" placeholder="+49 ..."></div>
+        <div class="form-group"><label for="name">Name *</label><input id="name" type="text" name="name" autocomplete="name" placeholder="Dein Name" required></div>
+        <div class="form-group"><label for="email">E-Mail *</label><input id="email" type="email" name="email" autocomplete="email" placeholder="deine@email.de" required></div>
+        <div class="form-group"><label for="telefon">Telefon</label><input id="telefon" type="tel" name="telefon" autocomplete="tel" placeholder="+49 ..."></div>
         <div class="form-group">
-            <label>Gewünschtes Paket</label>
-            <select name="paket">
+            <label for="paket">Gewünschtes Paket</label>
+            <select id="paket" name="paket">
                 <option value="">Bitte wählen …</option>
                 <option>Ernährungsanalyse &amp; Plan (50 €)</option>
                 <option>Ich bin noch unsicher, bitte beraten</option>
             </select>
         </div>
-        <div class="form-group"><label>Dein Ziel</label><textarea name="nachricht" placeholder="Was möchtest du mit der Ernährungsberatung erreichen? …"></textarea></div>
+        <div class="form-group"><label for="nachricht">Dein Ziel</label><textarea id="nachricht" name="nachricht" placeholder="Was möchtest du mit der Ernährungsberatung erreichen? …"></textarea></div>
         <p class="form-privacy">Mit dem Absenden werden deine Angaben zur Bearbeitung deiner Anfrage verarbeitet. Mehr dazu in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
         <button type="submit" class="form-submit">Anfrage senden</button>
     </form>
@@ -213,12 +215,13 @@
 
 <footer>
     <div class="footer-logo"><svg class="logo-mark" viewBox="-3.5 -3.5 173 107" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><polygon points="57.74,0 65.82,14 49.65,14"/><polygon points="0,100 16.17,100 65.82,14 49.65,14"/><polygon points="49.65,14 65.82,14 115.47,100 99.3,100"/><polygon points="19.05,67 96.42,67 102.88,78.2 12.59,78.2"/><polygon points="57.74,0 166,0 157.92,14 49.65,14"/><polygon points="91.22,86 166,86 166,100 99.3,100"/><polygon points="152,50 166,50 166,100 152,100"/><polygon points="120,50 166,50 166,64 120,64"/></g></svg><span>AG Strength</span></div>
-    <p class="footer-desc">Personal Training, Online Coaching und Ernährungsberatung in Stuttgart.<br>Individuell, effektiv und nachhaltig.</p>
+    <p class="footer-desc">Personal Training, Online Coaching, Hybrid Coaching und Ernährungsberatung in Stuttgart.<br>Individuell, effektiv und nachhaltig.</p>
     <div class="footer-grid">
         <div class="footer-col">
             <div class="footer-col-title">Leistungen</div>
             <a href="/personal-training/">Personal Training</a>
             <a href="/online-coaching/">Online Coaching</a>
+            <a href="/online-coaching/#hybrid">Hybrid Coaching</a>
             <a href="/ernaehrungsberatung/">Ernährungsberatung</a>
         </div>
         <div class="footer-col">
@@ -236,11 +239,12 @@
         <div class="footer-col">
             <div class="footer-col-title">Social</div>
             <a href="https://www.instagram.com/agstrength_coaching" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=AG+Strength+Coaching+Stuttgart" target="_blank" rel="noopener">Google Bewertungen</a>
             <a href="https://wa.me/491782321256" target="_blank" rel="noopener">WhatsApp</a>
         </div>
     </div>
     <div class="footer-bottom">
-        <p>© 2026 AG Strength · Aaron. Alle Rechte vorbehalten.</p>
+        <p>© 2026 AG Strength · Aaron Gasparotto. Alle Rechte vorbehalten.</p>
         <div class="footer-bottom-links"><a href="/impressum.html">Impressum</a><a href="/agb.html">AGB</a><a href="/datenschutz.html">Datenschutz</a></div>
     </div>
 </footer>
@@ -254,6 +258,6 @@
     <a href="#termin" class="sticky-contact">Erstgespräch</a>
 </div>
 
-<script src="/js/main.js?v=5"></script>
+<script src="/js/main.js?v=8"></script>
 </body>
 </html>

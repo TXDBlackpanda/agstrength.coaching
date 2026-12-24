@@ -1,11 +1,22 @@
 // ── FAQ ──
 function toggleFaq(btn) {
-    const answer = btn.nextElementSibling;
+    const panelId = btn.getAttribute('aria-controls');
+    const answer = panelId ? document.getElementById(panelId) : btn.nextElementSibling;
     const icon = btn.querySelector('.faq-icon');
-    const isOpen = answer.classList.contains('open');
-    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
-    document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
-    if (!isOpen) { answer.classList.add('open'); icon.textContent = '−'; }
+    const isOpen = btn.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.faq-q').forEach(other => {
+        other.setAttribute('aria-expanded', 'false');
+        const otherIcon = other.querySelector('.faq-icon');
+        if (otherIcon) otherIcon.textContent = '+';
+        const otherPanelId = other.getAttribute('aria-controls');
+        const otherPanel = otherPanelId ? document.getElementById(otherPanelId) : other.nextElementSibling;
+        if (otherPanel) otherPanel.classList.remove('open');
+    });
+    if (!isOpen && answer) {
+        btn.setAttribute('aria-expanded', 'true');
+        answer.classList.add('open');
+        if (icon) icon.textContent = '−';
+    }
 }
 
 // ── FORM ──
@@ -53,12 +64,21 @@ async function handleSubmit(e) {
     }
 }
 
-// ── CLOSE MENU ──
-function closeMenu() {
-    document.getElementById('mobileMenu').classList.remove('open');
+// ── MOBILE MENU ──
+function setMenuOpen(open) {
+    const menu = document.getElementById('mobileMenu');
+    const toggle = document.querySelector('.hamburger');
+    if (!menu) return;
+    menu.classList.toggle('open', open);
+    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
+function openMenu() { setMenuOpen(true); }
+function closeMenu() { setMenuOpen(false); }
 document.getElementById('mobileMenu').addEventListener('click', function(e) {
     if (e.target === this) closeMenu();
+});
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeMenu();
 });
 
 // ── NAV: Hintergrund beim Scrollen (Startseite) ──
@@ -81,6 +101,9 @@ document.getElementById('mobileMenu').addEventListener('click', function(e) {
         box.classList.add('is-loaded');
         (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
         Cal("init", "erstgespraech", { origin: "https://app.cal.com" });
+        // Cal.com steuert Sprache und Wochenstart über die Buchungsseite
+        // (Browsersprache bzw. Appearance: Interface language / Start of week).
+        // Das Embed selbst bietet dafür keine stabile locale-/weekStart-Option.
         Cal.ns.erstgespraech("inline", {
             elementOrSelector: "#cal-inline",
             calLink: box.getAttribute('data-cal-link'),
