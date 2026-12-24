@@ -1,3 +1,20 @@
+// ── Conversion tracking (no-op until Umami is loaded) ──
+function trackEvent(eventName, data) {
+    try {
+        if (!eventName || !window.umami || typeof window.umami.track !== 'function') return;
+        if (data && typeof data === 'object') window.umami.track(eventName, data);
+        else window.umami.track(eventName);
+    } catch (err) {
+        // Analytics must never break the page.
+    }
+}
+
+function setFormNotice(el, visible) {
+    if (!el) return;
+    el.hidden = !visible;
+    el.classList.toggle('is-visible', visible);
+}
+
 // ── FAQ ──
 function toggleFaq(btn) {
     const panelId = btn.getAttribute('aria-controls');
@@ -36,8 +53,8 @@ async function handleSubmit(e) {
         alert('Bitte gib eine gültige E-Mail-Adresse ein.'); return;
     }
 
-    successEl.style.display = 'none';
-    errorEl.style.display = 'none';
+    setFormNotice(successEl, false);
+    setFormNotice(errorEl, false);
     const label = button.textContent;
     button.disabled = true;
     button.textContent = 'Wird gesendet …';
@@ -53,14 +70,16 @@ async function handleSubmit(e) {
         });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || json.success === false) throw new Error(json.message || res.status);
-        successEl.style.display = 'block';
+        setFormNotice(successEl, true);
         form.reset();
+        trackEvent('form_submit', { page: data.seite || location.pathname });
     } catch (err) {
-        errorEl.style.display = 'block';
+        setFormNotice(errorEl, true);
     } finally {
         button.disabled = false;
         button.textContent = label;
-        (successEl.style.display === 'block' ? successEl : errorEl).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const notice = successEl && !successEl.hidden ? successEl : errorEl;
+        if (notice) notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 }
 
@@ -74,9 +93,12 @@ function setMenuOpen(open) {
 }
 function openMenu() { setMenuOpen(true); }
 function closeMenu() { setMenuOpen(false); }
-document.getElementById('mobileMenu').addEventListener('click', function(e) {
-    if (e.target === this) closeMenu();
-});
+const mobileMenu = document.getElementById('mobileMenu');
+if (mobileMenu) {
+    mobileMenu.addEventListener('click', function(e) {
+        if (e.target === this) closeMenu();
+    });
+}
 document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') closeMenu();
 });
@@ -90,6 +112,22 @@ document.addEventListener('keydown', function(e) {
     window.addEventListener('scroll', update, { passive: true });
 })();
 
+// ── Direct contact clicks ──
+document.addEventListener('click', function (e) {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (href.indexOf('https://wa.me/') === 0 || href.indexOf('whatsapp:') === 0) {
+        trackEvent('whatsapp_click');
+    } else if (href.indexOf('tel:') === 0) {
+        trackEvent('phone_click');
+    } else if (href.indexOf('mailto:') === 0) {
+        trackEvent('email_click');
+    } else if (link.classList.contains('booking-ext')) {
+        trackEvent('cal_open', { source: 'external' });
+    }
+});
+
 // Terminbuchung: Cal.com erst nach Klick laden (Datenschutz)
 (function () {
     var box = document.getElementById('cal-inline');
@@ -97,6 +135,7 @@ document.addEventListener('keydown', function(e) {
     var btn = box.querySelector('.booking-load');
     if (!btn) return;
     btn.addEventListener('click', function () {
+        trackEvent('cal_open', { source: 'embed' });
         box.innerHTML = '<div class="booking-loading">Kalender wird geladen …</div>';
         box.classList.add('is-loaded');
         (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
@@ -112,6 +151,14 @@ document.addEventListener('keydown', function(e) {
         Cal.ns.erstgespraech("on", { action: "linkReady", callback: function () {
             var l = box.querySelector('.booking-loading'); if (l) l.remove();
         } });
+        var booked = false;
+        function onBooked() {
+            if (booked) return;
+            booked = true;
+            trackEvent('cal_booked');
+        }
+        Cal.ns.erstgespraech("on", { action: "bookingSuccessful", callback: onBooked });
+        Cal.ns.erstgespraech("on", { action: "bookingSuccessfulV2", callback: onBooked });
         Cal.ns.erstgespraech("ui", {
             theme: "light",
             hideEventTypeDetails: false,
