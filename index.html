@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Personal Trainer Stuttgart | Aaron — AG Strength</title>
-    <meta name="description" content="Personal Training, Online Coaching und Ernährungsberatung in Stuttgart. Über 8 Jahre Erfahrung, Bayerischer Meister im Powerlifting. Kostenloses Erstgespräch.">
+    <meta name="description" content="Personal Training, Online Coaching, Hybrid Coaching und Ernährungsberatung in Stuttgart. Über 8 Jahre Erfahrung. Kostenloses Erstgespräch.">
     <link rel="canonical" href="https://agstrength.de/">
     <meta name="theme-color" content="#0a0a0a">
 
@@ -17,23 +17,24 @@
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="AG Strength">
     <meta property="og:title" content="AG Strength – Personal Training in Stuttgart">
-    <meta property="og:description" content="Personal Training, Online Coaching und Ernährungsberatung in Stuttgart. Über 8 Jahre Erfahrung, Bayerischer Meister im Powerlifting. Kostenloses Erstgespräch.">
+    <meta property="og:description" content="Personal Training, Online Coaching, Hybrid Coaching und Ernährungsberatung in Stuttgart. Über 8 Jahre Erfahrung. Kostenloses Erstgespräch.">
     <meta property="og:url" content="https://agstrength.de/">
     <meta property="og:image" content="https://agstrength.de/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
 
+    <link rel="preload" href="/img/hero-aaron.webp" as="image" type="image/webp" fetchpriority="high">
     <link rel="preload" href="/fonts/barlow-condensed-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/barlow-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css">
-    <link rel="stylesheet" href="/css/style.css?v=10">
+    <link rel="stylesheet" href="/css/style.css?v=12">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "AG Strength",
-  "description": "Personal Training, Online Coaching und Ernährungsberatung in Stuttgart.",
+  "description": "Personal Training, Online Coaching, Hybrid Coaching und Ernährungsberatung in Stuttgart. Kleinunternehmer gemäß § 19 UStG.",
   "url": "https://agstrength.de/",
   "image": "https://agstrength.de/og-image.png",
   "logo": "https://agstrength.de/icons/icon-512.png",
@@ -41,6 +42,7 @@
   "email": "kontakt@agstrength.de",
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "Fred-Uhlman-Straße 2",
     "addressLocality": "Stuttgart",
     "addressRegion": "Baden-Württemberg",
     "addressCountry": "DE",
@@ -145,7 +147,7 @@
       "name": "Bietest du ein kostenloses Erstgespräch an?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, das Erstgespräch ist komplett kostenlos und unverbindlich. Wir reden über deine Ziele und schauen, welches Angebot am besten zu dir passt."
+        "text": "Ja, das Erstgespräch ist ein unverbindliches, kostenloses Video-Gespräch. Wir reden über deine Ziele und schauen, welches Angebot am besten zu dir passt."
       }
     },
     {
@@ -186,7 +188,7 @@
             <a class="nav-tab" href="/ernaehrungsberatung/">Ernährungsberatung</a>
         </div>
         <a href="#termin" class="nav-cta">Kostenloses Erstgespräch</a>
-        <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Menü öffnen">
+        <button class="hamburger" type="button" onclick="openMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
             <span></span><span></span><span></span>
         </button>
     </div>
@@ -206,7 +208,9 @@
 <main>
 <!-- HERO -->
 <section class="hero">
-    <div class="hero-bg" style="background-image: url('/img/hero-aaron.webp');"></div>
+    <div class="hero-bg">
+        <img src="/img/hero-aaron.webp" alt="" width="1717" height="2576" fetchpriority="high" decoding="async">
+    </div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
         <h1>Dein Personal<br>Trainer in Stuttgart</h1>
@@ -230,13 +234,13 @@
 <section id="leistungen">
     <div class="services-header">
         <div class="section-lbl">Angebot</div>
-        <div class="section-title">Meine Leistungen</div>
+        <h2 class="section-title">Meine Leistungen</h2>
     </div>
     <div class="service-grid">
     <a class="service-card" href="/personal-training/">
         <div class="service-card-bg" style="background-image: url('/img/training-kettlebell.webp'); background-position: 45% 40%;"></div>
         <div class="service-card-content">
-            <div class="service-card-title">Personal Training</div>
+            <h3 class="service-card-title">Personal Training</h3>
             <div class="service-card-text">Wir trainieren zusammen, und ich achte auf jede Wiederholung.</div>
             <div class="service-price">80 € pro Stunde</div>
             <span class="service-link">Mehr erfahren</span>
@@ -245,16 +249,25 @@
     <a class="service-card" href="/online-coaching/">
         <div class="service-card-bg" style="background-image: url('/img/aaron-unterwegs.webp'); background-position: 50% 100%;"></div>
         <div class="service-card-content">
-            <div class="service-card-title">Online Coaching</div>
+            <h3 class="service-card-title">Online Coaching</h3>
             <div class="service-card-text">Dein Plan in der App und ich an deiner Seite, egal wo du trainierst.</div>
             <div class="service-price">ab 200 € pro Monat <small>· monatlich kündbar</small></div>
+            <span class="service-link">Mehr erfahren</span>
+        </div>
+    </a>
+    <a class="service-card" href="/online-coaching/#hybrid">
+        <div class="service-card-bg" style="background-image: url('/img/aaron-kettlebell-stand.webp'); background-position: 50% 40%;"></div>
+        <div class="service-card-content">
+            <h3 class="service-card-title">Hybrid Coaching</h3>
+            <div class="service-card-text">Online Coaching plus 4 Einheiten Personal Training im Monat in Stuttgart.</div>
+            <div class="service-price">300 € pro Monat <small>· monatlich kündbar</small></div>
             <span class="service-link">Mehr erfahren</span>
         </div>
     </a>
     <a class="service-card" href="/ernaehrungsberatung/">
         <div class="service-card-bg" style="background-image: url('/img/ernaehrung-bowl.webp');"></div>
         <div class="service-card-content">
-            <div class="service-card-title">Ernährungsberatung</div>
+            <h3 class="service-card-title">Ernährungsberatung</h3>
             <div class="service-card-text">Ein Ernährungsplan, der zu deinem Training und deinem Alltag passt.</div>
             <div class="service-price">50 € einmalig</div>
             <span class="service-link">Mehr erfahren</span>
@@ -267,7 +280,7 @@
 <!-- ABOUT -->
 <section class="section about" id="ueber-mich">
     <div class="section-lbl">Über mich</div>
-    <div class="section-title">Wer ich bin</div>
+    <h2 class="section-title">Wer ich bin</h2>
     <div class="about-body">
         <picture class="about-picture">
             <source type="image/webp" srcset="/img/aaron-wettkampf-900.webp 900w, /img/aaron-wettkampf.webp 1536w" sizes="(min-width: 900px) 600px, 100vw">
@@ -282,23 +295,31 @@
     </div>
 </section>
 
+<!-- REVIEWS -->
+<section class="section reviews" id="bewertungen">
+    <div class="section-lbl">Bewertungen</div>
+    <h2 class="section-title">Echte Stimmen auf Google</h2>
+    <p class="reviews-text">Lies echte Bewertungen von Klientinnen und Klienten zu AG Strength Coaching in Stuttgart direkt bei Google.</p>
+    <a class="btn btn-black" href="https://www.google.com/maps/search/?api=1&amp;query=AG+Strength+Coaching+Stuttgart" target="_blank" rel="noopener">Bewertungen auf Google ansehen</a>
+</section>
+
 <!-- FAQ -->
 <section class="section faq" id="faq">
     <div class="section-lbl">FAQ</div>
-    <div class="section-title">Häufig gestellte Fragen</div>
+    <h2 class="section-title">Häufig gestellte Fragen</h2>
     <div class="faq-list">
-        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Bietest du auch Online Coaching an?<span class="faq-icon">+</span></button><div class="faq-a">Ja! Du bekommst einen individuellen Trainings- und Ernährungsplan über meine Coaching-App, einen monatlichen Video-Call und WhatsApp Support 7 Tage die Woche.</div></div>
-        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Muss ich schon fit sein, um bei dir zu starten?<span class="faq-icon">+</span></button><div class="faq-a">Nein, absolut nicht! Ich begleite Menschen aller Fitnessstufen, vom kompletten Anfänger bis zum fortgeschrittenen Athleten. Und ich habe ein kleines Talent dafür, Menschen für den Sport zu begeistern, auch die, die bisher wenig damit anfangen konnten.</div></div>
-        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Bietest du ein kostenloses Erstgespräch an?<span class="faq-icon">+</span></button><div class="faq-a">Ja, das Erstgespräch ist komplett kostenlos und unverbindlich. Wir reden über deine Ziele und schauen, welches Angebot am besten zu dir passt.</div></div>
-        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Wo findet das Training statt?<span class="faq-icon">+</span></button><div class="faq-a">Das Training findet in Stuttgart statt. Bist du bereits in einem Fitnessstudio angemeldet, können wir dort trainieren, sofern das Studio externe Trainer erlaubt. Alternativ trainieren wir in einem der öffentlichen Calisthenics-Parks, perfekt zum Beispiel, wenn du deinen ersten Muscle-up lernen willst. Beim Online Coaching trainierst du von überall: zuhause, im Hotel, im Urlaub oder in deinem Fitnessstudio.</div></div>
-        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Wie lange dauert es, bis ich Ergebnisse sehe?<span class="faq-icon">+</span></button><div class="faq-a">Viele Klienten spüren erste Veränderungen nach 3–4 Wochen. Sichtbare Ergebnisse zeigen sich typischerweise nach 6–8 Wochen, wenn Training und Ernährung konsequent umgesetzt werden.</div></div>
+        <div class="faq-item"><button type="button" class="faq-q" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1" onclick="toggleFaq(this)">Bietest du auch Online Coaching an?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">Ja! Du bekommst einen individuellen Trainings- und Ernährungsplan über meine Coaching-App, einen monatlichen Video-Call und WhatsApp Support 7 Tage die Woche.</div></div>
+        <div class="faq-item"><button type="button" class="faq-q" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2" onclick="toggleFaq(this)">Muss ich schon fit sein, um bei dir zu starten?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">Nein, absolut nicht! Ich begleite Menschen aller Fitnessstufen, vom kompletten Anfänger bis zum fortgeschrittenen Athleten. Und ich habe ein kleines Talent dafür, Menschen für den Sport zu begeistern, auch die, die bisher wenig damit anfangen konnten.</div></div>
+        <div class="faq-item"><button type="button" class="faq-q" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3" onclick="toggleFaq(this)">Bietest du ein kostenloses Erstgespräch an?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">Ja, das Erstgespräch ist ein unverbindliches, kostenloses Video-Gespräch. Wir reden über deine Ziele und schauen, welches Angebot am besten zu dir passt.</div></div>
+        <div class="faq-item"><button type="button" class="faq-q" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4" onclick="toggleFaq(this)">Wo findet das Training statt?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">Das Training findet in Stuttgart statt. Bist du bereits in einem Fitnessstudio angemeldet, können wir dort trainieren, sofern das Studio externe Trainer erlaubt. Alternativ trainieren wir in einem der öffentlichen Calisthenics-Parks, perfekt zum Beispiel, wenn du deinen ersten Muscle-up lernen willst. Beim Online Coaching trainierst du von überall: zuhause, im Hotel, im Urlaub oder in deinem Fitnessstudio.</div></div>
+        <div class="faq-item"><button type="button" class="faq-q" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5" onclick="toggleFaq(this)">Wie lange dauert es, bis ich Ergebnisse sehe?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">Viele Klienten spüren erste Veränderungen nach 3–4 Wochen. Sichtbare Ergebnisse zeigen sich typischerweise nach 6–8 Wochen, wenn Training und Ernährung konsequent umgesetzt werden.</div></div>
     </div>
 </section>
 
 <!-- CTA -->
 <section class="cta-sec">
     <div class="section-lbl">Jetzt starten</div>
-    <div class="section-title">Bereit für den ersten Schritt?</div>
+    <h2 class="section-title">Bereit für den ersten Schritt?</h2>
     <p>Im kostenlosen Erstgespräch reden wir über dein Ziel. Danach weißt du, wie dein Weg dorthin aussehen kann, und entscheidest in Ruhe.</p>
     <a href="#termin" class="btn-outline-white-lg">Erstgespräch vereinbaren</a>
 </section>
@@ -306,11 +327,12 @@
 <!-- CONTACT -->
 <section class="contact-sec section" id="kontakt">
     <div class="section-lbl">Kontakt</div>
-    <div class="section-title">Lass uns über deine Ziele sprechen</div>
+    <h2 class="section-title">Lass uns über deine Ziele sprechen</h2>
     <div class="booking" id="termin">
         <div class="booking-head">
             <h3 class="booking-title">Termin direkt buchen</h3>
-            <p class="booking-text">Wähl dir einen freien Termin für dein kostenloses Erstgespräch aus. Du siehst nur Zeiten, an denen ich wirklich Zeit habe.</p>
+            <p class="booking-lead">Das Erstgespräch ist ein unverbindliches, kostenloses Video-Gespräch. Wir sprechen über deine Ziele, deinen Alltag und welches Angebot zu dir passt. Danach entscheidest du in Ruhe.</p>
+            <p class="booking-text">Wähl dir einen freien Termin aus. Du siehst nur Zeiten, an denen ich wirklich Zeit habe.</p>
         </div>
         <div class="booking-frame" id="cal-inline" data-cal-link="aaron-gasparotto-txfknw/kostenloses-erstgesprach">
             <div class="booking-consent">
@@ -329,12 +351,12 @@
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-success">Vielen Dank! Ich melde mich so schnell wie möglich bei dir. 💪</div>
         <div class="form-error">Das hat leider nicht geklappt. Schreib mir bitte direkt per <a href="https://wa.me/491782321256" target="_blank" rel="noopener">WhatsApp</a> oder an <a href="mailto:kontakt@agstrength.de">kontakt@agstrength.de</a>.</div>
-        <div class="form-group"><label>Name *</label><input type="text" name="name" autocomplete="name" placeholder="Dein Name" required></div>
-        <div class="form-group"><label>E-Mail *</label><input type="email" name="email" autocomplete="email" placeholder="deine@email.de" required></div>
-        <div class="form-group"><label>Telefon</label><input type="tel" name="telefon" autocomplete="tel" placeholder="+49 ..."></div>
+        <div class="form-group"><label for="name">Name *</label><input id="name" type="text" name="name" autocomplete="name" placeholder="Dein Name" required></div>
+        <div class="form-group"><label for="email">E-Mail *</label><input id="email" type="email" name="email" autocomplete="email" placeholder="deine@email.de" required></div>
+        <div class="form-group"><label for="telefon">Telefon</label><input id="telefon" type="tel" name="telefon" autocomplete="tel" placeholder="+49 ..."></div>
         <div class="form-group">
-            <label>Ich interessiere mich für</label>
-            <select name="interesse">
+            <label for="interesse">Ich interessiere mich für</label>
+            <select id="interesse" name="interesse">
                 <option value="">Bitte wählen …</option>
                 <option>Personal Training</option>
                 <option>Online Coaching</option>
@@ -343,7 +365,7 @@
                 <option>Ich bin noch unsicher, bitte beraten</option>
             </select>
         </div>
-        <div class="form-group"><label>Nachricht</label><textarea name="nachricht" placeholder="Erzähl mir von deinen Zielen …"></textarea></div>
+        <div class="form-group"><label for="nachricht">Nachricht</label><textarea id="nachricht" name="nachricht" placeholder="Erzähl mir von deinen Zielen …"></textarea></div>
         <p class="form-privacy">Mit dem Absenden werden deine Angaben zur Bearbeitung deiner Anfrage verarbeitet. Mehr dazu in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
         <button type="submit" class="form-submit">Nachricht senden</button>
     </form>
@@ -352,12 +374,13 @@
 
 <footer>
     <div class="footer-logo"><svg class="logo-mark" viewBox="-3.5 -3.5 173 107" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><polygon points="57.74,0 65.82,14 49.65,14"/><polygon points="0,100 16.17,100 65.82,14 49.65,14"/><polygon points="49.65,14 65.82,14 115.47,100 99.3,100"/><polygon points="19.05,67 96.42,67 102.88,78.2 12.59,78.2"/><polygon points="57.74,0 166,0 157.92,14 49.65,14"/><polygon points="91.22,86 166,86 166,100 99.3,100"/><polygon points="152,50 166,50 166,100 152,100"/><polygon points="120,50 166,50 166,64 120,64"/></g></svg><span>AG Strength</span></div>
-    <p class="footer-desc">Personal Training, Online Coaching und Ernährungsberatung in Stuttgart.<br>Individuell, effektiv und nachhaltig.</p>
+    <p class="footer-desc">Personal Training, Online Coaching, Hybrid Coaching und Ernährungsberatung in Stuttgart.<br>Individuell, effektiv und nachhaltig.</p>
     <div class="footer-grid">
         <div class="footer-col">
             <div class="footer-col-title">Leistungen</div>
             <a href="/personal-training/">Personal Training</a>
             <a href="/online-coaching/">Online Coaching</a>
+            <a href="/online-coaching/#hybrid">Hybrid Coaching</a>
             <a href="/ernaehrungsberatung/">Ernährungsberatung</a>
         </div>
         <div class="footer-col">
@@ -375,11 +398,12 @@
         <div class="footer-col">
             <div class="footer-col-title">Social</div>
             <a href="https://www.instagram.com/agstrength_coaching" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=AG+Strength+Coaching+Stuttgart" target="_blank" rel="noopener">Google Bewertungen</a>
             <a href="https://wa.me/491782321256" target="_blank" rel="noopener">WhatsApp</a>
         </div>
     </div>
     <div class="footer-bottom">
-        <p>© 2026 AG Strength · Aaron. Alle Rechte vorbehalten.</p>
+        <p>© 2026 AG Strength · Aaron Gasparotto. Alle Rechte vorbehalten.</p>
         <div class="footer-bottom-links"><a href="/impressum.html">Impressum</a><a href="/agb.html">AGB</a><a href="/datenschutz.html">Datenschutz</a></div>
     </div>
 </footer>
@@ -393,6 +417,6 @@
     <a href="#termin" class="sticky-contact">Erstgespräch</a>
 </div>
 
-<script src="/js/main.js?v=5"></script>
+<script src="/js/main.js?v=8"></script>
 </body>
 </html>
