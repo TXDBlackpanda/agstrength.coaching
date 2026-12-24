@@ -28,7 +28,7 @@
     <link rel="preload" href="/fonts/barlow-condensed-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/barlow-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css">
-    <link rel="stylesheet" href="/css/style.css?v=12">
+    <link rel="stylesheet" href="/css/style.css?v=13">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,14 +49,17 @@
     "postalCode": "70619"
   },
   "areaServed": [
-    {
-      "@type": "City",
-      "name": "Stuttgart"
-    },
-    {
-      "@type": "Country",
-      "name": "Deutschland"
-    }
+    { "@type": "City", "name": "Stuttgart" },
+    { "@type": "Place", "name": "Stuttgart-Mitte" },
+    { "@type": "Place", "name": "Stuttgart-West" },
+    { "@type": "Place", "name": "Stuttgart-Süd" },
+    { "@type": "Place", "name": "Stuttgart-Ost" },
+    { "@type": "Place", "name": "Stuttgart-Nord" },
+    { "@type": "Place", "name": "Bad Cannstatt" },
+    { "@type": "Place", "name": "Degerloch" },
+    { "@type": "Place", "name": "Sillenbuch" },
+    { "@type": "AdministrativeArea", "name": "Umgebung Stuttgart" },
+    { "@type": "Country", "name": "Deutschland" }
   ],
   "founder": {
     "@type": "Person",
@@ -186,6 +189,7 @@
             <a class="nav-tab" href="/personal-training/">Personal Training</a>
             <a class="nav-tab" href="/online-coaching/">Online Coaching</a>
             <a class="nav-tab" href="/ernaehrungsberatung/">Ernährungsberatung</a>
+            <a class="nav-tab" href="/preise/">Preise</a>
         </div>
         <a href="#termin" class="nav-cta">Kostenloses Erstgespräch</a>
         <button class="hamburger" type="button" onclick="openMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
@@ -201,6 +205,7 @@
     <a href="/personal-training/">Personal Training</a>
     <a href="/online-coaching/">Online Coaching</a>
     <a href="/ernaehrungsberatung/">Ernährungsberatung</a>
+    <a href="/preise/">Preise</a>
     <a href="/#faq" onclick="closeMenu()">FAQ</a>
     <a href="#termin" onclick="closeMenu()" class="menu-cta">Erstgespräch vereinbaren</a>
 </div>
@@ -214,7 +219,7 @@
     <div class="hero-overlay"></div>
     <div class="hero-content">
         <h1>Dein Personal<br>Trainer in Stuttgart</h1>
-        <p>Ich bin Aaron. Ich helfe dir, stärker zu werden, Muskeln aufzubauen oder abzunehmen. Du bekommst einen klaren Plan, saubere Technik und einen Trainer, der sich wirklich um dich kümmert.</p>
+        <p>Ich bin Aaron. Ich helfe dir mit Krafttraining, stärker zu werden, Muskeln aufzubauen oder abzunehmen. Du bekommst einen klaren Plan, saubere Technik und einen Trainer, der sich wirklich um dich kümmert. Training vor Ort in ganz Stuttgart und der Umgebung.</p>
         <div class="hero-btns">
             <a href="#termin" class="btn btn-white">Kostenloses Erstgespräch</a>
             <a href="#leistungen" class="btn btn-outline-white">Leistungen ansehen</a>
@@ -274,6 +279,7 @@
         </div>
     </a>
     </div>
+    <p class="price-link-row">Alle Pakete und Kosten findest du auf der Seite <a href="/preise/">Preise</a>.</p>
     <div class="services-spacer"></div>
 </section>
 
@@ -392,6 +398,7 @@
         </div>
         <div class="footer-col">
             <div class="footer-col-title">Info</div>
+            <a href="/preise/">Preise</a>
             <a href="/#faq">FAQ</a>
             <a href="/#kontakt">Kontakt</a>
         </div>

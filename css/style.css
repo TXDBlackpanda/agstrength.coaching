@@ -311,10 +311,11 @@ h3.service-card-title {
 }
 .p-features li::before { content: '—'; color: var(--muted); flex-shrink: 0; margin-top: 1px; }
 .pricing-note { text-align: center; color: var(--muted); margin-top: 24px; font-size: 13px; line-height: 1.6; }
+.pricing-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── SUBPAGE HERO ── */
 .sub-hero {
-    position: relative; height: 320px;
+    position: relative; min-height: 320px; height: auto;
     display: flex; align-items: flex-end; padding: 40px 24px; overflow: hidden;
 }
 .sub-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(.45); }
@@ -511,8 +512,9 @@ a.back-link { color: var(--muted); }
 
     /* Subpages */
     a.back-link { padding: 16px var(--gutter); }
-    .sub-hero { height: 460px; padding: 64px var(--gutter); }
+    .sub-hero { min-height: 460px; height: auto; padding: 64px var(--gutter); }
     .sub-hero h1 { font-size: 50px; }
+    .sub-hero-preise h1 { max-width: 16ch; }
     .sub-hero p { font-size: 17px; }
     .includes-section { padding: 112px var(--gutter); }
     .includes-grid { grid-template-columns: 1fr 1fr; }
@@ -706,4 +708,114 @@ nav.nav-overlay.scrolled {
 }
 @media (min-width: 900px) {
     .page-404 { min-height: calc(100vh - 72px); padding: 112px var(--gutter); }
+}
+
+/* ── Vier Nav-Tabs inkl. Preise ── */
+@media (min-width: 701px) and (max-width: 1099px) {
+    .logo-wrap { padding-right: 14px; }
+    .nav-tab { padding: 0 10px; font-size: 12px; letter-spacing: 0.08em; }
+    .nav-cta { padding: 10px 14px; font-size: 12px; letter-spacing: 0.08em; }
+}
+
+/* ── Preise-Seite und lokale Abschnitte ── */
+.page-intro {
+    background: var(--off-white);
+    padding: 48px 24px 8px;
+}
+.page-intro p {
+    max-width: 720px;
+    font-size: 16px;
+    line-height: 1.75;
+    color: #3f3f3f;
+    margin: 0 0 16px;
+}
+.page-intro a { color: var(--black); text-decoration: underline; text-underline-offset: 3px; }
+.pricing-card .p-more {
+    display: inline-block;
+    margin: -8px 0 22px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--black);
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 2px;
+    align-self: flex-start;
+}
+.decision { background: var(--white); }
+.decision-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--light-gray);
+    margin-top: 36px;
+}
+.decision-card { background: var(--off-white); padding: 26px 22px; }
+.decision-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    line-height: 1.25;
+}
+.decision-card p {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #3f3f3f;
+    margin: 0 0 14px;
+}
+.decision-card a {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--black);
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 2px;
+}
+.local-sec { background: var(--white); }
+.local-sec .section-title { max-width: 16em; }
+.local-sec .local-body { max-width: 760px; margin-top: 28px; }
+.local-sec p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    color: #3f3f3f;
+    margin: 0 0 18px;
+}
+.local-sec a { color: var(--black); text-decoration: underline; text-underline-offset: 3px; }
+.local-places {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 24px;
+    padding: 0;
+}
+.local-places li {
+    background: var(--off-white);
+    border: 1px solid var(--light-gray);
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+.price-link-row {
+    margin-top: 28px;
+    padding: 8px 24px 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #3f3f3f;
+}
+.price-link-row a { color: var(--black); text-decoration: underline; text-underline-offset: 3px; }
+.sub-hero-preise .sub-hero-bg { background-position: 50% 42%; }
+@media (min-width: 900px) {
+    .page-intro { padding: 72px var(--gutter) 8px; }
+    #leistungen .price-link-row { padding-left: var(--gutter); padding-right: var(--gutter); }
+    .page-intro p { font-size: 17px; }
+    .decision-grid { grid-template-columns: 1fr 1fr; margin-top: 48px; }
+    .decision-card { padding: 32px 28px; }
+    .local-sec .local-body { margin-top: 36px; }
+    .sub-hero-preise .sub-hero-bg { background-position: 50% 38%; }
+}
+@media (min-width: 1200px) {
+    .pricing-cards.pricing-cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
