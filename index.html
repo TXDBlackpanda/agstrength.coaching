@@ -32,7 +32,7 @@
     <link rel="preload" href="/fonts/barlow-condensed-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/barlow-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css">
-    <link rel="stylesheet" href="/css/style.css?v=14">
+    <link rel="stylesheet" href="/css/style.css?v=15">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -98,7 +98,7 @@
             },
             "price": "200",
             "priceCurrency": "EUR",
-            "description": "Ab 200 € pro Monat, monatlich kündbar"
+            "description": "200 € pro Monat, monatlich kündbar (7 Tage zum Monatsende)"
           },
           {
             "@type": "Offer",
@@ -109,7 +109,7 @@
             },
             "price": "300",
             "priceCurrency": "EUR",
-            "description": "Online Coaching plus 4 Einheiten Personal Training, 300 € pro Monat, monatlich kündbar"
+            "description": "Online Coaching plus 4 Einheiten Personal Training, 300 € pro Monat, monatlich kündbar (7 Tage zum Monatsende)"
           },
           {
             "@type": "Offer",
@@ -159,7 +159,7 @@
       "name": "Bietest du auch Online Coaching an?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja! Du bekommst einen individuellen Trainings- und Ernährungsplan über meine Coaching-App, einen monatlichen Video-Call und WhatsApp Support 7 Tage die Woche."
+        "text": "Ja! Du bekommst einen individuellen Trainings- und Ernährungsplan über meine Coaching-App, einen monatlichen Live-Video-Call und individuelle Abstimmung per WhatsApp 7 Tage die Woche."
       }
     },
     {
@@ -225,7 +225,7 @@
 
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
-    <button class="menu-close" onclick="closeMenu()" aria-label="Schließen">✕</button>
+    <button class="menu-close" type="button" onclick="closeMenu()" aria-label="Schließen">✕</button>
     <a href="/">Start</a>
     <a href="/personal-training/">Personal Training</a>
     <a href="/online-coaching/">Online Coaching</a>
@@ -281,7 +281,7 @@
         <div class="service-card-content">
             <h3 class="service-card-title">Online Coaching</h3>
             <div class="service-card-text">Dein Plan in der App und ich an deiner Seite, egal wo du trainierst.</div>
-            <div class="service-price">ab 200 € pro Monat <small>· monatlich kündbar</small></div>
+            <div class="service-price">200 € pro Monat <small>· monatlich kündbar (7 Tage zum Monatsende)</small></div>
             <span class="service-link">Mehr zum Online Coaching</span>
         </div>
     </a>
@@ -290,7 +290,7 @@
         <div class="service-card-content">
             <h3 class="service-card-title">Hybrid Coaching</h3>
             <div class="service-card-text">Online Coaching plus 4 Einheiten Personal Training im Monat in Stuttgart.</div>
-            <div class="service-price">300 € pro Monat <small>· monatlich kündbar</small></div>
+            <div class="service-price">300 € pro Monat <small>· monatlich kündbar (7 Tage zum Monatsende)</small></div>
             <span class="service-link">Mehr zum Hybrid Coaching in Stuttgart</span>
         </div>
     </a>
@@ -304,6 +304,7 @@
         </div>
     </a>
     </div>
+    <p class="vat-note">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
     <p class="price-link-row">1:1 Personal Training in Stuttgart und Umgebung findet in deinem Studio oder im Calisthenics-Park statt. Alle Pakete und Kosten findest du auf der Seite <a href="/preise/">Personal Training Stuttgart Preise</a>. Wenn du trotz vollem Kalender wieder regelmäßig trainieren willst, lies <a href="/personal-training-berufstaetige-stuttgart/">Personal Training für Berufstätige in Stuttgart</a>. Bei Rückenbeschwerden vom Sitzen oder vom Training: <a href="/personal-training-rueckenschmerzen-stuttgart/">Personal Training bei Rückenschmerzen in Stuttgart</a>.</p>
     <div class="services-spacer"></div>
 </section>
@@ -320,6 +321,7 @@
         <div class="about-content">
         <p>Ich bin Aaron. Krafttraining begleitet mich seit über 8 Jahren. Als Trainer habe ich in über 200 Terminen Trainingspläne erstellt und Trainingseinheiten begleitet, vom kompletten Anfänger bis zum Fortgeschrittenen.</p>
         <p>Ich habe selbst lange mit Schmerzen trainiert. Heute trainiere ich schmerzfrei und schwer und war im Powerlifting Bayerischer Meister in meiner Gewichtsklasse. Was ich auf diesem Weg gelernt habe, gebe ich an dich weiter, ob du an deiner Wunschfigur arbeitest oder nach einer Verletzung wieder belastbar werden willst.</p>
+        <p class="legal-note">Hinweis: Personal Training ersetzt keine ärztliche oder physiotherapeutische Behandlung – bei akuten Verletzungen bitte vorher ärztlich abklären.</p>
         <p>Mir ist wichtig, dass die Chemie zwischen uns stimmt. Ich gebe alles für dein Ziel und wünsche mir von dir denselben Einsatz.</p>
         <a href="#termin" class="btn btn-black" style="display:inline-block;margin-top:10px;">Kostenloses Video-Erstgespräch buchen</a>
         </div>
@@ -329,8 +331,9 @@
 <!-- REVIEWS -->
 <section class="section reviews" id="bewertungen">
     <div class="section-lbl">Bewertungen</div>
-    <h2 class="section-title">Echte Stimmen auf Google</h2>
-    <p class="reviews-text">Lies echte Bewertungen von Klientinnen und Klienten zu AG Strength Coaching in Stuttgart direkt bei Google.</p>
+    <h2 class="section-title">Stimmen auf Google</h2>
+    <p class="reviews-text">Lies Bewertungen von Klientinnen und Klienten zu AG Strength Coaching in Stuttgart direkt bei Google.</p>
+    <p class="reviews-note">Die Bewertungen werden von Google verwaltet; ich prüfe sie nicht auf Echtheit.</p>
     <a class="btn btn-black" href="https://www.google.com/maps/search/?api=1&amp;query=AG+Strength+Coaching+Stuttgart" target="_blank" rel="noopener">Bewertungen auf Google ansehen</a>
 </section>
 
@@ -339,7 +342,7 @@
     <div class="section-lbl">FAQ</div>
     <h2 class="section-title">Häufig gestellte Fragen</h2>
     <div class="faq-list">
-        <div class="faq-item"><button type="button" class="faq-q" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1" onclick="toggleFaq(this)">Bietest du auch Online Coaching an?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">Ja! Du bekommst einen individuellen Trainings- und Ernährungsplan über meine Coaching-App, einen monatlichen Video-Call und WhatsApp Support 7 Tage die Woche.</div></div>
+        <div class="faq-item"><button type="button" class="faq-q" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1" onclick="toggleFaq(this)">Bietest du auch Online Coaching an?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">Ja! Du bekommst einen individuellen Trainings- und Ernährungsplan über meine Coaching-App, einen monatlichen Live-Video-Call und individuelle Abstimmung per WhatsApp 7 Tage die Woche.</div></div>
         <div class="faq-item"><button type="button" class="faq-q" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2" onclick="toggleFaq(this)">Muss ich schon fit sein, um bei dir zu starten?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">Nein, absolut nicht! Ich begleite Menschen aller Fitnessstufen, vom kompletten Anfänger bis zum fortgeschrittenen Athleten. Und ich habe ein kleines Talent dafür, Menschen für den Sport zu begeistern, auch die, die bisher wenig damit anfangen konnten.</div></div>
         <div class="faq-item"><button type="button" class="faq-q" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3" onclick="toggleFaq(this)">Bietest du ein kostenloses Erstgespräch an?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">Ja, das Erstgespräch ist ein unverbindliches, kostenloses 20-Minuten-Video-Gespräch. Wir reden über deine Ziele und schauen, welches Angebot am besten zu dir passt.</div></div>
         <div class="faq-item"><button type="button" class="faq-q" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4" onclick="toggleFaq(this)">Wo findet das Training statt?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">Das Training findet in Stuttgart und Umgebung statt. Bist du bereits in einem Fitnessstudio angemeldet, können wir dort trainieren, sofern das Studio externe Trainer erlaubt. Alternativ trainieren wir in einem der öffentlichen Calisthenics-Parks, perfekt zum Beispiel, wenn du deinen ersten Muscle-up lernen willst. Beim Online Coaching trainierst du von überall: zuhause, im Hotel, im Urlaub oder in deinem Fitnessstudio.</div></div>
@@ -369,7 +372,7 @@
             <div class="booking-consent">
                 <p class="booking-value">Kostenloses 20-Minuten-Video-Gespräch. Unverbindlich und ohne Verkaufsdruck.</p>
                 <button type="button" class="btn btn-black booking-load">Kostenloses Video-Erstgespräch buchen</button>
-                <p>Der Kalender wird vom Terminbuchungsdienst Cal.com geladen. Mit dem Klick wird deine IP-Adresse an Cal.com übermittelt. Mehr in der <a href="/datenschutz.html#terminbuchung">Datenschutzerklärung</a>.</p>
+                <p>Der Kalender wird vom Terminbuchungsdienst Cal.com geladen. Mit dem Klick wird deine IP-Adresse an Cal.com übermittelt; dabei können Cookies gesetzt werden. Mehr in der <a href="/datenschutz.html#terminbuchung">Datenschutzerklärung</a>.</p>
                 <a class="booking-ext" href="https://cal.com/aaron-gasparotto-txfknw/kostenloses-erstgesprach" target="_blank" rel="noopener">Oder Buchungsseite in neuem Tab öffnen →</a>
             </div>
         </div>
