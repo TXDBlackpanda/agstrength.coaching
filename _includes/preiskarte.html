@@ -1,0 +1,16 @@
+{%- comment -%} Preiskarte. Parameter: id (aus _data/angebote.yml), mehr=true zeigt den Link zur Angebotsseite. {%- endcomment -%}
+{%- assign a = site.data.angebote[include.id] -%}
+<div class="preiskarte"{% if include.anker %} id="{{ include.anker }}"{% endif %}>
+    <h3>{{ a.name }}</h3>
+    <p class="preis"><strong>{{ a.preis }} €</strong> {{ a.einheit }}</p>
+    <p class="preis-hinweis">{{ a.hinweis }}</p>
+    <ul class="punkte">
+        {%- for p in a.punkte %}
+        <li>{{ p }}</li>
+        {%- endfor %}
+    </ul>
+    <a href="#anfrage" class="btn btn-schwarz" data-angebot="{{ a.name }}">Anfragen<span class="nur-vorlesen">: {{ a.name }}</span></a>
+    {%- if include.mehr %}
+    <a class="pfeil-link" href="{{ a.url }}">{{ a.mehr }}</a>
+    {%- endif %}
+</div>

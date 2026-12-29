@@ -1,0 +1,10 @@
+# Wird von werkzeuge/bilder.py ausgegeben: Maße des Originals und erzeugte Breiten
+# Aktualisieren: python3 werkzeuge/bilder.py > _data/bilder.yml (diese zwei Zeilen wieder ergänzen)
+hero-aaron: { breite: 1717, hoehe: 2576, groessen: [480, 800, 1200, 1600] }
+hero-aaron-mobil: { breite: 1100, hoehe: 1700, groessen: [480, 800, 1100] }
+aaron-kettlebell-stand: { breite: 1353, hoehe: 1717, groessen: [480, 800, 1200, 1353] }
+aaron-unterwegs: { breite: 1080, hoehe: 1920, groessen: [480, 800, 1080] }
+aaron-wettkampf: { breite: 1536, hoehe: 1024, groessen: [480, 800, 1200, 1536] }
+training-kettlebell: { breite: 2576, hoehe: 1717, groessen: [480, 800, 1200, 1600] }
+training-medizinball: { breite: 1717, hoehe: 2576, groessen: [480, 800, 1200, 1600] }
+ernaehrung-bowl: { breite: 900, hoehe: 612, groessen: [480, 800, 900] }

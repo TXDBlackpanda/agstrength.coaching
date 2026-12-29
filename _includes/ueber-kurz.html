@@ -1,0 +1,11 @@
+{%- comment -%} Kurzvorstellung auf Angebotsseiten. Eigener Text im Parameter text möglich. {%- endcomment -%}
+<div class="vorstellung">
+    <figure>
+        {% include bild.html name="aaron-wettkampf" alt="Aaron Gasparotto bei der Kniebeuge auf einem Powerlifting-Wettkampf" sizes="(min-width: 900px) 560px, 100vw" %}
+        <figcaption>Kniebeuge bei den TBB Open, Sommer 2024</figcaption>
+    </figure>
+    <div class="fliesstext">
+        {{ include.text }}
+        <p><a class="pfeil-link" href="/ueber-mich/">Mehr über mich und meinen Weg</a></p>
+    </div>
+</div>

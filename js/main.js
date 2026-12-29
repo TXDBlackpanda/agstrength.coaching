@@ -1,169 +1,150 @@
-// ── Conversion tracking (no-op until Umami is loaded) ──
-function trackEvent(eventName, data) {
+// AG Strength: Verhalten der Website. Ohne JavaScript bleiben Inhalte, FAQ und Formular nutzbar.
+'use strict';
+
+// ── Statistik (tut nichts, solange Umami nicht eingebunden ist) ──
+function trackEvent(name, daten) {
     try {
-        if (!eventName || !window.umami || typeof window.umami.track !== 'function') return;
-        if (data && typeof data === 'object') window.umami.track(eventName, data);
-        else window.umami.track(eventName);
-    } catch (err) {
-        // Analytics must never break the page.
-    }
+        if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, daten);
+    } catch (e) { /* Statistik darf die Seite nie stören. */ }
 }
 
-function setFormNotice(el, visible) {
-    if (!el) return;
-    el.hidden = !visible;
-    el.classList.toggle('is-visible', visible);
-}
-
-// ── FAQ ──
-function toggleFaq(btn) {
-    const panelId = btn.getAttribute('aria-controls');
-    const answer = panelId ? document.getElementById(panelId) : btn.nextElementSibling;
-    const icon = btn.querySelector('.faq-icon');
-    const isOpen = btn.getAttribute('aria-expanded') === 'true';
-    document.querySelectorAll('.faq-q').forEach(other => {
-        other.setAttribute('aria-expanded', 'false');
-        const otherIcon = other.querySelector('.faq-icon');
-        if (otherIcon) otherIcon.textContent = '+';
-        const otherPanelId = other.getAttribute('aria-controls');
-        const otherPanel = otherPanelId ? document.getElementById(otherPanelId) : other.nextElementSibling;
-        if (otherPanel) otherPanel.classList.remove('open');
-    });
-    if (!isOpen && answer) {
-        btn.setAttribute('aria-expanded', 'true');
-        answer.classList.add('open');
-        if (icon) icon.textContent = '−';
-    }
-}
-
-// ── FORM ──
-async function handleSubmit(e) {
-    e.preventDefault();
-    const form = e.target;
-    const nameInput  = form.querySelector('[name="name"]');
-    const emailInput = form.querySelector('[name="email"]');
-    const successEl  = form.querySelector('.form-success');
-    const errorEl    = form.querySelector('.form-error');
-    const button     = form.querySelector('.form-submit');
-
-    if (!nameInput.value.trim() || !emailInput.value.trim()) {
-        alert('Bitte fülle Name und E-Mail aus.'); return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
-        alert('Bitte gib eine gültige E-Mail-Adresse ein.'); return;
-    }
-
-    setFormNotice(successEl, false);
-    setFormNotice(errorEl, false);
-    const label = button.textContent;
-    button.disabled = true;
-    button.textContent = 'Wird gesendet …';
-
-    const data = Object.fromEntries(new FormData(form));
-    data.replyto = data.email;
-
-    try {
-        const res = await fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(data)
-        });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || json.success === false) throw new Error(json.message || res.status);
-        setFormNotice(successEl, true);
-        form.reset();
-        trackEvent('form_submit', { page: data.seite || location.pathname });
-    } catch (err) {
-        setFormNotice(errorEl, true);
-    } finally {
-        button.disabled = false;
-        button.textContent = label;
-        const notice = successEl && !successEl.hidden ? successEl : errorEl;
-        if (notice) notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-}
-
-// ── MOBILE MENU ──
-function setMenuOpen(open) {
-    const menu = document.getElementById('mobileMenu');
-    const toggle = document.querySelector('.hamburger');
-    if (!menu) return;
-    menu.classList.toggle('open', open);
-    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-}
-function openMenu() { setMenuOpen(true); }
-function closeMenu() { setMenuOpen(false); }
-const mobileMenu = document.getElementById('mobileMenu');
-if (mobileMenu) {
-    mobileMenu.addEventListener('click', function(e) {
-        if (e.target === this) closeMenu();
-    });
-}
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeMenu();
-});
-
-// ── NAV: Hintergrund beim Scrollen (Startseite) ──
+// ── Menü am Handy und Tablet ──
 (function () {
-    const nav = document.querySelector('nav.nav-overlay');
-    if (!nav) return;
-    const update = () => nav.classList.toggle('scrolled', window.scrollY > 40);
-    update();
-    window.addEventListener('scroll', update, { passive: true });
+    const menue = document.getElementById('menue');
+    const auf = document.querySelector('.menue-auf');
+    if (!menue || !auf) return;
+    auf.addEventListener('click', () => menue.showModal());
+    menue.addEventListener('click', e => {
+        if (e.target.closest('a, .menue-zu')) menue.close();
+    });
+    window.matchMedia('(min-width: 1040px)').addEventListener('change', e => { if (e.matches) menue.close(); });
 })();
 
-// ── Direct contact clicks ──
-document.addEventListener('click', function (e) {
+// ── Kopfzeile der Startseite: Hintergrund beim Scrollen ──
+(function () {
+    const kopf = document.querySelector('.kopf-transparent');
+    if (!kopf) return;
+    const aktualisieren = () => kopf.classList.toggle('gescrollt', window.scrollY > 40);
+    aktualisieren();
+    window.addEventListener('scroll', aktualisieren, { passive: true });
+})();
+
+// ── Klicks auf Kontaktwege zählen, Angebot aus der Preiskarte ins Formular übernehmen ──
+document.addEventListener('click', e => {
     const link = e.target.closest('a[href]');
     if (!link) return;
-    const href = link.getAttribute('href') || '';
-    if (href.indexOf('https://wa.me/') === 0 || href.indexOf('whatsapp:') === 0) {
-        trackEvent('whatsapp_click');
-    } else if (href.indexOf('tel:') === 0) {
-        trackEvent('phone_click');
-    } else if (href.indexOf('mailto:') === 0) {
-        trackEvent('email_click');
-    } else if (link.classList.contains('booking-ext')) {
-        trackEvent('cal_open', { source: 'external' });
-    }
+    const ziel = link.getAttribute('href');
+    if (ziel.startsWith('https://wa.me/')) trackEvent('whatsapp_click');
+    else if (ziel.startsWith('tel:')) trackEvent('phone_click');
+    else if (ziel.startsWith('mailto:')) trackEvent('email_click');
+    else if (link.classList.contains('booking-ext')) trackEvent('cal_open', { source: 'external' });
+
+    const auswahl = document.getElementById('interesse');
+    if (link.dataset.angebot && auswahl) auswahl.value = link.dataset.angebot;
 });
 
-// Terminbuchung: Cal.com erst nach Klick laden (Datenschutz)
+// ── Kontaktformular ──
 (function () {
-    var box = document.getElementById('cal-inline');
-    if (!box) return;
-    var btn = box.querySelector('.booking-load');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-        trackEvent('cal_open', { source: 'embed' });
-        box.innerHTML = '<div class="booking-loading">Kalender wird geladen …</div>';
-        box.classList.add('is-loaded');
-        (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-        Cal("init", "erstgespraech", { origin: "https://app.cal.com" });
-        // Cal.com steuert Sprache und Wochenstart über die Buchungsseite
-        // (Browsersprache bzw. Appearance: Interface language / Start of week).
-        // Das Embed selbst bietet dafür keine stabile locale-/weekStart-Option.
-        Cal.ns.erstgespraech("inline", {
-            elementOrSelector: "#cal-inline",
-            calLink: box.getAttribute('data-cal-link'),
-            config: { layout: "month_view", theme: "light" }
-        });
-        Cal.ns.erstgespraech("on", { action: "linkReady", callback: function () {
-            var l = box.querySelector('.booking-loading'); if (l) l.remove();
-        } });
-        var booked = false;
-        function onBooked() {
-            if (booked) return;
-            booked = true;
-            trackEvent('cal_booked');
+    const formular = document.querySelector('.formular');
+    if (!formular) return;
+    formular.noValidate = true; // eigene Hinweise direkt am Feld statt Browser-Sprechblasen
+    const knopf = formular.querySelector('[type="submit"]');
+    const ok = formular.querySelector('.meldung-ok');
+    const fehler = formular.querySelector('.meldung-fehler');
+    const pflichtfelder = [...formular.querySelectorAll('[data-fehler]')];
+
+    function pruefen(feld) {
+        const gueltig = feld.value.trim() !== '' && feld.validity.valid;
+        const id = feld.id + '-fehler';
+        let hinweis = document.getElementById(id);
+        if (gueltig) {
+            if (hinweis) hinweis.remove();
+            feld.removeAttribute('aria-invalid');
+            feld.removeAttribute('aria-describedby');
+        } else if (!hinweis) {
+            hinweis = document.createElement('p');
+            hinweis.id = id;
+            hinweis.className = 'feld-fehler';
+            hinweis.textContent = feld.dataset.fehler;
+            feld.after(hinweis);
+            feld.setAttribute('aria-invalid', 'true');
+            feld.setAttribute('aria-describedby', id);
         }
-        Cal.ns.erstgespraech("on", { action: "bookingSuccessful", callback: onBooked });
-        Cal.ns.erstgespraech("on", { action: "bookingSuccessfulV2", callback: onBooked });
-        Cal.ns.erstgespraech("ui", {
-            theme: "light",
-            hideEventTypeDetails: false,
-            layout: "month_view",
-            cssVarsPerTheme: { light: { "cal-brand": "#0a0a0a", "cal-brand-emphasis": "#333333", "cal-brand-text": "#ffffff" } }
+        return gueltig;
+    }
+    pflichtfelder.forEach(feld => feld.addEventListener('input', () => {
+        if (feld.hasAttribute('aria-invalid')) pruefen(feld);
+    }));
+
+    formular.addEventListener('submit', async e => {
+        e.preventDefault();
+        ok.hidden = fehler.hidden = true;
+        const falsch = pflichtfelder.filter(feld => !pruefen(feld));
+        if (falsch.length) { falsch[0].focus(); return; }
+
+        const daten = Object.fromEntries(new FormData(formular));
+        daten.replyto = daten.email;
+        const beschriftung = knopf.textContent;
+        knopf.disabled = true;
+        knopf.textContent = 'Wird gesendet …';
+        try {
+            const antwort = await fetch(formular.action, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(daten)
+            });
+            const ergebnis = await antwort.json().catch(() => ({}));
+            if (!antwort.ok || ergebnis.success === false) throw new Error(ergebnis.message || antwort.status);
+            formular.reset();
+            ok.hidden = false;
+            trackEvent('form_submit', { page: daten.seite });
+        } catch (err) {
+            fehler.hidden = false;
+        } finally {
+            knopf.disabled = false;
+            knopf.textContent = beschriftung;
+            (ok.hidden ? fehler : ok).scrollIntoView({ block: 'center' });
+        }
+    });
+})();
+
+// ── Terminbuchung: Cal.com wird erst nach dem Klick geladen (Datenschutz) ──
+(function () {
+    const rahmen = document.getElementById('cal-inline');
+    const knopf = rahmen && rahmen.querySelector('.booking-load');
+    if (!knopf) return;
+    knopf.addEventListener('click', () => {
+        trackEvent('cal_open', { source: 'embed' });
+        const laedt = document.createElement('p');
+        laedt.className = 'buchung-laedt';
+        laedt.setAttribute('role', 'status');
+        laedt.textContent = 'Kalender wird geladen …';
+        rahmen.replaceChildren(laedt);
+        rahmen.classList.add('is-loaded');
+
+        // Offizieller Lade-Code von Cal.com
+        (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; const s = d.createElement('script'); s.onerror = nichtGeladen; d.head.appendChild(s).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
+
+        function nichtGeladen() {
+            const link = document.createElement('a');
+            link.href = 'https://cal.com/' + rahmen.dataset.calLink;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = 'Buchungsseite in neuem Tab öffnen';
+            laedt.replaceChildren('Der Kalender konnte nicht geladen werden. ', link);
+        }
+
+        Cal('init', 'erstgespraech', { origin: 'https://app.cal.com' });
+        const cal = Cal.ns.erstgespraech;
+        cal('inline', { elementOrSelector: '#cal-inline', calLink: rahmen.dataset.calLink, config: { layout: 'month_view', theme: 'light' } });
+        cal('on', { action: 'linkReady', callback: () => laedt.remove() });
+        let gebucht = false;
+        const beiBuchung = () => { if (!gebucht) { gebucht = true; trackEvent('cal_booked'); } };
+        cal('on', { action: 'bookingSuccessful', callback: beiBuchung });
+        cal('on', { action: 'bookingSuccessfulV2', callback: beiBuchung });
+        cal('ui', {
+            theme: 'light', hideEventTypeDetails: false, layout: 'month_view',
+            cssVarsPerTheme: { light: { 'cal-brand': '#0a0a0a', 'cal-brand-emphasis': '#333333', 'cal-brand-text': '#ffffff' } }
         });
     });
 })();

@@ -1,0 +1,12 @@
+{%- comment -%} Abschnitt „Passt das zu dir?“. Inhalte aus page.fuer_wen. {%- endcomment -%}
+<div class="gruppen">
+    {%- for g in page.fuer_wen %}
+    <div>
+        <h3>{{ g.titel }}</h3>
+        <p>{{ g.text }}</p>
+        {%- if g.link_ziel %}
+        <a class="pfeil-link" href="{{ g.link_ziel }}">{{ g.link_text }}</a>
+        {%- endif %}
+    </div>
+    {%- endfor %}
+</div>

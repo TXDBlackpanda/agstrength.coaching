@@ -1,0 +1,27 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+{% if page.robots %}<meta name="robots" content="{{ page.robots }}">
+{% endif %}{% assign kanonisch = page.url | replace: 'index.html', '' | absolute_url %}{% unless page.url == '/404.html' %}<link rel="canonical" href="{{ kanonisch }}">{% endunless %}
+<meta name="theme-color" content="#0a0a0a">
+<meta name="google-site-verification" content="r_lcEQNYygxHO4GiQRLZtzad0wnwK1T0U4QRDySY3TI">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icons/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="AG Strength">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="{{ kanonisch }}">
+<meta property="og:image" content="https://agstrength.de/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AG Strength, Personal Training und Online Coaching mit Aaron Gasparotto">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/barlow-condensed-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v={{ site.time | date: '%s' }}">
+{% include strukturdaten.html %}

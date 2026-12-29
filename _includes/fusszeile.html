@@ -1,0 +1,35 @@
+{%- assign k = site.data.kontakt -%}
+<footer class="fuss">
+    <div class="fuss-raster">
+        <div class="fuss-marke">
+            <a class="logo" href="/" aria-label="AG Strength, zur Startseite">{% include logo.html %}<span class="logo-name">AG Strength</span></a>
+            <p>Personal Training in Stuttgart und Umgebung. Online Coaching in ganz Deutschland.</p>
+        </div>
+        <nav aria-label="Leistungen">
+            <h2>Leistungen</h2>
+            {%- for a in site.data.angebote %}
+            <a href="{{ a[1].url }}">{{ a[1].name }}</a>
+            {%- endfor %}
+            <a href="/personal-training-berufstaetige-stuttgart/">Training für Berufstätige</a>
+            <a href="/personal-training-rueckenschmerzen-stuttgart/">Training bei Rückenschmerzen</a>
+        </nav>
+        <nav aria-label="Informationen">
+            <h2>Informationen</h2>
+            <a href="/preise/">Preise</a>
+            <a href="/ueber-mich/">Über mich</a>
+            <a href="/#faq">Häufige Fragen</a>
+            <a href="{{ k.google_bewertung }}" target="_blank" rel="noopener">Auf Google bewerten</a>
+        </nav>
+        <nav aria-label="Kontakt">
+            <h2>Kontakt</h2>
+            <a href="{{ k.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="tel:{{ k.telefon_link }}">{{ k.telefon }}</a>
+            <a href="mailto:{{ k.email }}">{{ k.email }}</a>
+            <a href="{{ k.instagram }}" target="_blank" rel="noopener">Instagram</a>
+        </nav>
+    </div>
+    <div class="fuss-ende">
+        <p>© {{ site.time | date: '%Y' }} AG Strength, Aaron Gasparotto</p>
+        <p><a href="/impressum.html">Impressum</a><a href="/agb.html">AGB</a><a href="/datenschutz.html">Datenschutz</a></p>
+    </div>
+</footer>

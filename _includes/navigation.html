@@ -1,0 +1,27 @@
+{%- assign termin = '#termin' -%}
+{%- unless page.kontakt -%}{%- assign termin = '/#termin' -%}{%- endunless -%}
+<header class="kopf{% if page.url == '/' %} kopf-transparent{% endif %}">
+    <div class="kopf-innen">
+        <a class="logo" href="/" aria-label="AG Strength, zur Startseite">
+            {% include logo.html %}
+            <span class="logo-name">AG Strength</span>
+        </a>
+        <nav class="hauptnav" aria-label="Hauptmenü">
+            {%- for n in site.data.navigation %}
+            <a href="{{ n.url }}"{% if page.url == n.url %} aria-current="page"{% elsif page.eltern.url == n.url %} class="aktiv"{% endif %}>{{ n.name }}</a>
+            {%- endfor %}
+        </nav>
+        <a href="{{ termin }}" class="btn btn-accent btn-klein kopf-cta">Kostenloses Erstgespräch</a>
+        <button class="menue-auf" type="button" aria-haspopup="dialog" aria-controls="menue" aria-label="Menü öffnen"><span></span><span></span></button>
+    </div>
+</header>
+<dialog class="menue" id="menue" aria-label="Menü">
+    <button class="menue-zu" type="button" aria-label="Menü schließen">✕</button>
+    <nav aria-label="Menü">
+        {%- for n in site.data.navigation %}
+        <a href="{{ n.url }}"{% if page.url == n.url %} aria-current="page"{% endif %}>{{ n.name }}</a>
+        {%- endfor %}
+        <a href="/#faq">Häufige Fragen</a>
+    </nav>
+    <a href="{{ termin }}" class="btn btn-accent">Kostenloses Erstgespräch</a>
+</dialog>

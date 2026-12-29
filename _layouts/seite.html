@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+{% include kopfdaten.html %}
+</head>
+<body{% if page.leiste == false %} class="ohne-leiste"{% endif %}>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+{% include navigation.html %}
+<main id="inhalt" tabindex="-1">
+{{ content }}
+</main>
+{% include fusszeile.html %}
+{% unless page.leiste == false %}{% include leiste.html %}{% endunless %}
+<script src="/js/main.js?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

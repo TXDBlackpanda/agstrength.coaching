@@ -1,0 +1,55 @@
+{%- comment -%} Terminbuchung und Kontaktformular. Kopfangaben: kontakt.titel, kontakt.text, kontakt.angebot (vorausgewählt). {%- endcomment -%}
+{%- assign k = site.data.kontakt -%}
+<section class="abschnitt kontakt" id="kontakt">
+    <div class="innen">
+        <h2>{{ page.kontakt.titel }}</h2>
+        <p class="einleitung">{{ page.kontakt.text }}</p>
+        <div class="buchung" id="termin">
+            <div class="buchung-rahmen" id="cal-inline" data-cal-link="{{ k.cal_link }}">
+                <h3>Kostenloses Erstgespräch per Video</h3>
+                <ul class="buchung-fakten">
+                    <li>20 Minuten</li>
+                    <li>Unverbindlich</li>
+                    <li>Danach entscheidest du in Ruhe</li>
+                </ul>
+                <button type="button" class="btn btn-accent booking-load">Freie Termine anzeigen</button>
+                <p class="kleingedruckt">Der Kalender kommt vom Buchungsdienst Cal.com. Mit dem Klick wird deine IP-Adresse dorthin übermittelt. Mehr in der <a href="/datenschutz.html#terminbuchung">Datenschutzerklärung</a>. Du kannst auch die <a class="booking-ext" href="https://cal.com/{{ k.cal_link }}" target="_blank" rel="noopener">Buchungsseite in neuem Tab öffnen</a>.</p>
+            </div>
+        </div>
+        <div class="anfrage" id="anfrage">
+            <div class="anfrage-text">
+                <h3>Oder schreib mir</h3>
+                <p>Erzähl mir kurz, was du erreichen willst. Ich melde mich persönlich bei dir.</p>
+                <ul class="kontaktwege">
+                    <li><a href="{{ k.whatsapp }}" target="_blank" rel="noopener">{% include icon.html name="whatsapp" %}WhatsApp</a></li>
+                    <li><a href="tel:{{ k.telefon_link }}">{% include icon.html name="phone" %}{{ k.telefon }}</a></li>
+                    <li><a href="mailto:{{ k.email }}">{% include icon.html name="mail" %}{{ k.email }}</a></li>
+                </ul>
+            </div>
+            <form class="formular" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="{{ k.web3forms_key }}">
+                <input type="hidden" name="subject" value="Neue Anfrage über agstrength.de ({{ page.kurzname }})">
+                <input type="hidden" name="from_name" value="agstrength.de">
+                <input type="hidden" name="seite" value="{{ page.kurzname }}">
+                <input type="checkbox" name="botcheck" class="falle" tabindex="-1" aria-hidden="true">
+                <div class="feld"><label for="name">Name</label><input id="name" type="text" name="name" autocomplete="name" required data-fehler="Bitte trag deinen Namen ein."></div>
+                <div class="feld"><label for="email">E-Mail</label><input id="email" type="email" name="email" autocomplete="email" required data-fehler="Bitte trag eine gültige E-Mail-Adresse ein."></div>
+                <div class="feld"><label for="telefon">Telefon (freiwillig)</label><input id="telefon" type="tel" name="telefon" autocomplete="tel"></div>
+                <div class="feld">
+                    <label for="interesse">Ich interessiere mich für</label>
+                    <select id="interesse" name="interesse">
+                        <option value="Noch unsicher">Ich bin noch unsicher</option>
+                        {%- for a in site.data.angebote %}
+                        <option{% if page.kontakt.angebot == a[0] %} selected{% endif %}>{{ a[1].name }}</option>
+                        {%- endfor %}
+                    </select>
+                </div>
+                <div class="feld feld-breit"><label for="nachricht">Dein Ziel (freiwillig)</label><textarea id="nachricht" name="nachricht" rows="5"></textarea></div>
+                <p class="kleingedruckt feld-breit">Ich nutze deine Angaben, um deine Anfrage zu beantworten. Mehr dazu in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
+                <button type="submit" class="btn btn-schwarz feld-breit">Nachricht senden</button>
+                <p class="meldung meldung-ok feld-breit" role="status" hidden>Danke für deine Nachricht! Ich melde mich so schnell wie möglich bei dir.</p>
+                <p class="meldung meldung-fehler feld-breit" role="alert" hidden>Das hat leider nicht geklappt. Schreib mir bitte direkt per <a href="{{ k.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a> oder an <a href="mailto:{{ k.email }}">{{ k.email }}</a>.</p>
+            </form>
+        </div>
+    </div>
+</section>

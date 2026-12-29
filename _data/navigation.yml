@@ -1,0 +1,5 @@
+- { name: Personal Training, url: /personal-training/ }
+- { name: Online Coaching, url: /online-coaching/ }
+- { name: Ernährungsberatung, url: /ernaehrungsberatung/ }
+- { name: Preise, url: /preise/ }
+- { name: Über mich, url: /ueber-mich/ }

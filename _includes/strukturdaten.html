@@ -1,0 +1,89 @@
+{%- comment -%} Schema.org-Daten. Werden aus _data und den Kopfangaben der Seite erzeugt, damit sie immer zum sichtbaren Text passen. {%- endcomment -%}
+{%- assign k = site.data.kontakt -%}
+{%- unless page.robots -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://agstrength.de/#business",
+      "name": "AG Strength Coaching",
+      "alternateName": "AG Strength",
+      "description": "Personal Training in Stuttgart und Umgebung, Online Coaching deutschlandweit, dazu Hybrid Coaching und Ernährungsberatung.",
+      "url": "https://agstrength.de/",
+      "image": "https://agstrength.de/og-image.png",
+      "logo": "https://agstrength.de/icons/icon-512.png",
+      "telephone": {{ k.telefon_link | jsonify }},
+      "email": {{ k.email | jsonify }},
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ k.strasse | jsonify }},
+        "postalCode": {{ k.plz | jsonify }},
+        "addressLocality": "Stuttgart",
+        "addressRegion": "Baden-Württemberg",
+        "addressCountry": "DE"
+      },
+      "areaServed": [{% for ort in k.orte %}{ "@type": "Place", "name": {{ ort | jsonify }} }, {% endfor %}{ "@type": "Country", "name": "Deutschland" }],
+      "founder": { "@id": "https://agstrength.de/#aaron" },
+      "sameAs": [{{ k.instagram | jsonify }}],
+      "priceRange": "50–300 €"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://agstrength.de/#aaron",
+      "name": "Aaron Gasparotto",
+      "jobTitle": "Personal Trainer",
+      "url": "https://agstrength.de/ueber-mich/",
+      "image": "https://agstrength.de/img/hero-aaron.jpg",
+      "worksFor": { "@id": "https://agstrength.de/#business" },
+      "award": "Bayerischer Meister im Powerlifting{% if page.schema_typ == 'profil' %} 2024 (BVDK, Junioren, bis 105 kg){% endif %}",
+      "hasCredential": [
+        { "@type": "EducationalOccupationalCredential", "name": "Trainer-B-Lizenz" },
+        { "@type": "EducationalOccupationalCredential", "name": "Personal-Trainer-Lizenz" },
+        { "@type": "EducationalOccupationalCredential", "name": "Blackroll-Trainer-Zertifikat" }
+      ],
+      "sameAs": [{{ k.instagram | jsonify }}]
+    }
+    {%- if page.url == '/' %},
+    { "@type": "WebSite", "@id": "https://agstrength.de/#website", "url": "https://agstrength.de/", "name": "AG Strength", "inLanguage": "de", "publisher": { "@id": "https://agstrength.de/#business" } }
+    {%- else %},
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://agstrength.de/" },
+        {%- if page.eltern %}
+        { "@type": "ListItem", "position": 2, "name": {{ page.eltern.name | jsonify }}, "item": {{ page.eltern.url | absolute_url | jsonify }} },
+        {%- endif %}
+        { "@type": "ListItem", "position": {% if page.eltern %}3{% else %}2{% endif %}, "name": {{ page.kurzname | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+      ]
+    }
+    {%- endif %}
+    {%- if page.schema_typ == 'profil' %},
+    { "@type": "ProfilePage", "@id": "https://agstrength.de/ueber-mich/#page", "url": "https://agstrength.de/ueber-mich/", "name": "Über mich: Aaron Gasparotto", "inLanguage": "de", "mainEntity": { "@id": "https://agstrength.de/#aaron" } }
+    {%- endif %}
+    {%- for id in page.angebote %}{% assign a = site.data.angebote[id] %},
+    {
+      "@type": "Service",
+      "name": {{ a.name | jsonify }},
+      "serviceType": {{ a.name | jsonify }},
+      "url": {{ a.url | absolute_url | jsonify }},
+      "provider": { "@id": "https://agstrength.de/#business" },
+      "areaServed": {% if id == 'online-coaching' %}{ "@type": "Country", "name": "Deutschland" }{% else %}{ "@type": "City", "name": "Stuttgart" }{% endif %},
+      "offers": { "@type": "Offer", "price": "{{ a.preis }}", "priceCurrency": "EUR", "description": {{ a.beschreibung | jsonify }} }
+    }
+    {%- endfor %}
+    {%- if page.faq %},
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for f in page.faq %}
+        { "@type": "Question", "name": {{ f.frage | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.antwort | strip_html | strip_newlines | jsonify }} } }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    }
+    {%- endif %}
+  ]
+}
+</script>
+{%- endunless -%}

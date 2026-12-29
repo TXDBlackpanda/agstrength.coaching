@@ -1,0 +1,56 @@
+# Angebote und Preise: hier ändern, wirkt auf Karten, Preisseite, Formular und Google-Daten.
+# In Fließtexten und Seitenbeschreibungen genannte Preise zusätzlich per Suche anpassen
+# (z. B. "80 €"), ebenso llms.txt.
+personal-training:
+  name: Personal Training
+  preis: 80
+  einheit: pro Stunde
+  hinweis: Ohne Laufzeitbindung
+  url: /personal-training/
+  mehr: Mehr zum Personal Training
+  beschreibung: 1:1 Personal Training, 80 € pro Stunde, ohne Laufzeitbindung
+  punkte:
+    - 1:1 Training, 60 Minuten pro Einheit
+    - Individueller Trainingsplan
+    - Bewegungs- und Körperstatikanalyse
+    - Regelmäßige Fortschrittskontrolle
+    - WhatsApp-Support, 7 Tage die Woche
+online-coaching:
+  name: Online Coaching
+  preis: 200
+  einheit: pro Monat
+  hinweis: Monatlich kündbar
+  url: /online-coaching/
+  mehr: Mehr zum Online Coaching
+  beschreibung: Trainings- und Ernährungsplan per App mit Betreuung, 200 € pro Monat, monatlich kündbar
+  punkte:
+    - Trainings- und Ernährungsplan per App
+    - Neuer Trainingsplan alle 4 Wochen
+    - Monatlicher Video-Call
+    - Regelmäßige Fortschritts-Checks
+    - WhatsApp-Support, 7 Tage die Woche
+hybrid-coaching:
+  name: Hybrid Coaching
+  preis: 300
+  einheit: pro Monat
+  hinweis: Monatlich kündbar
+  url: "/online-coaching/#hybrid"
+  mehr: Mehr zum Hybrid Coaching
+  beschreibung: Online Coaching plus 4 Einheiten Personal Training in Stuttgart, 300 € pro Monat, monatlich kündbar
+  punkte:
+    - Alles aus dem Online Coaching
+    - Zusätzlich 4 Einheiten Personal Training im Monat
+    - Training vor Ort in Stuttgart und Umgebung
+ernaehrungsberatung:
+  name: Ernährungsberatung
+  preis: 50
+  einheit: einmalig
+  hinweis: Einmalig, ohne Abo
+  url: /ernaehrungsberatung/
+  mehr: Mehr zur Ernährungsberatung
+  beschreibung: Ernährungsanalyse und Plan, einmalig 50 €
+  punkte:
+    - Ausführliches Analysegespräch
+    - Individueller Ernährungsplan
+    - Strategien für die Umsetzung im Alltag
+    - Empfehlungen zu Supplements

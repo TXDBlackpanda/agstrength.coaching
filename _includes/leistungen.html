@@ -1,0 +1,10 @@
+{%- comment -%} Leistungsumfang als Karten. Inhalte aus page.leistungen. {%- endcomment -%}
+<div class="karten karten-{{ page.leistungen.size }}">
+    {%- for l in page.leistungen %}
+    <div class="karte">
+        <div class="karte-icon">{% include icon.html name=l.icon %}</div>
+        <h3>{{ l.titel }}</h3>
+        <p>{{ l.text }}</p>
+    </div>
+    {%- endfor %}
+</div>

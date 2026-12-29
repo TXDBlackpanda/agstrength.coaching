@@ -1,0 +1,9 @@
+# GitHub Pages baut die Seite bei jedem Push auf main automatisch mit Jekyll.
+url: https://agstrength.de
+timezone: Europe/Berlin
+permalink: none
+markdown: kramdown
+exclude: [werkzeuge, docs, README.md, Gemfile, Gemfile.lock, vendor]
+defaults:
+  - scope: { path: "" }
+    values: { layout: seite }

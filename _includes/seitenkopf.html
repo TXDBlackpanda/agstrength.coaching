@@ -1,0 +1,21 @@
+{%- comment -%} Startbild der Unterseiten. Inhalte kommen aus den Kopfangaben der Seite (kopf: …). {%- endcomment -%}
+{%- assign s = page.kopf -%}
+<section class="held held-klein">
+    <div class="held-bild">{% include bild.html name=s.bild alt=s.alt position=s.position sizes="(min-width: 900px) 55vw, 100vw" sofort=true %}</div>
+    <div class="held-inhalt">
+        <nav class="brotkrumen" aria-label="Brotkrumen">
+            <a href="/">Start</a>{% if page.eltern %}<a href="{{ page.eltern.url }}">{{ page.eltern.name }}</a>{% endif %}<span aria-current="page">{{ page.kurzname }}</span>
+        </nav>
+        <h1>{{ s.titel }}</h1>
+        <p class="held-text">{{ s.text }}</p>
+        <div class="held-btns">
+            <a href="#termin" class="btn btn-accent">Kostenloses Erstgespräch</a>
+            {%- if s.link_ziel %}
+            <a href="{{ s.link_ziel }}" class="btn btn-rand">{{ s.link_text }}</a>
+            {%- endif %}
+        </div>
+        {%- if s.eckdaten %}
+        <p class="held-notiz">{{ s.eckdaten }}</p>
+        {%- endif %}
+    </div>
+</section>

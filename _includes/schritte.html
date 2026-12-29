@@ -1,0 +1,9 @@
+{%- comment -%} Nummerierter Ablauf. Inhalte aus page.schritte. {%- endcomment -%}
+<ol class="schritte">
+    {%- for s in page.schritte %}
+    <li>
+        <h3>{{ s.titel }}</h3>
+        <p>{{ s.text }}</p>
+    </li>
+    {%- endfor %}
+</ol>

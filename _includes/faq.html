@@ -1,0 +1,14 @@
+{%- comment -%} Fragen und Antworten aus page.faq. Dieselben Texte gehen in die Google-Daten (strukturdaten.html). {%- endcomment -%}
+<section class="abschnitt abschnitt-hell" id="faq">
+    <div class="innen faq-raster">
+        <h2>{{ include.titel | default: "Häufige Fragen" }}</h2>
+        <div class="faq">
+            {%- for f in page.faq %}
+            <details name="faq">
+                <summary>{{ f.frage }}</summary>
+                <p>{{ f.antwort }}</p>
+            </details>
+            {%- endfor %}
+        </div>
+    </div>
+</section>

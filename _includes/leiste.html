@@ -1,0 +1,6 @@
+{%- comment -%} Feste Kontaktleiste am Handy {%- endcomment -%}
+<nav class="leiste" aria-label="Schnellkontakt">
+    <a href="tel:{{ site.data.kontakt.telefon_link }}">{% include icon.html name="phone" %}Anrufen</a>
+    <a href="{{ site.data.kontakt.whatsapp }}" target="_blank" rel="noopener">{% include icon.html name="whatsapp" %}WhatsApp</a>
+    <a href="{% unless page.kontakt %}/{% endunless %}#termin" class="leiste-cta">Erstgespräch</a>
+</nav>
