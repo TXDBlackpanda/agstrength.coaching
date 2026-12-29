@@ -7,10 +7,6 @@
     --muted: #5c5c5c;
     --muted-on-dark: #b0b0b0;
     --light-gray: #e0ddd6;
-    /* Akzent aus dem Startbild (Lederpolster). --accent: Flächen und Schrift auf Schwarz, --accent-dark: Schrift auf hellem Grund */
-    --accent: #e08a3c;
-    --accent-hover: #f0a35c;
-    --accent-dark: #a04e10;
 }
 html { scroll-behavior: smooth; }
 body {
@@ -96,7 +92,7 @@ nav {
     white-space: nowrap; display: flex; align-items: center;
 }
 .nav-tab:hover { color: var(--black); }
-.nav-tab.active { color: var(--black); border-bottom: 2px solid var(--accent); }
+.nav-tab.active { color: var(--black); border-bottom: 2px solid var(--black); }
 
 .hamburger {
     background: none; border: none; cursor: pointer;
@@ -137,7 +133,7 @@ nav {
 }
 .menu-cta {
     margin-top: 28px !important;
-    background: var(--accent) !important; color: var(--black) !important;
+    background: var(--white) !important; color: var(--black) !important;
     text-align: center !important; padding: 18px !important;
     font-size: 14px !important; letter-spacing: 0.12em;
     border: none !important;
@@ -195,8 +191,6 @@ nav {
 .btn-outline-black:hover { background: var(--black); color: var(--white); }
 .btn-black { background: var(--black); color: var(--white); border-color: var(--black); }
 .btn-black:hover { background: transparent; color: var(--black); }
-.btn-accent { background: var(--accent); color: var(--black); border-color: var(--accent); }
-.btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .btn-lg { padding: 20px 52px; }
 
 /* ── ICONS (Sprite: /icons/ui.svg) ── */
@@ -224,7 +218,7 @@ nav {
     font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
     color: var(--gray); margin-bottom: 14px; font-weight: 600;
 }
-.section-lbl::before { content: ''; display: block; width: 30px; height: 2px; background: var(--accent); }
+.section-lbl::before { content: ''; display: block; width: 30px; height: 2px; background: currentColor; }
 .section-title,
 h2.section-title {
     font-family: 'Barlow Condensed', sans-serif;
@@ -345,7 +339,7 @@ h3.service-card-title {
 .include-icon {
     width: 44px; height: 44px; background: var(--black); border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
-    color: var(--accent); font-size: 24px; flex-shrink: 0;
+    color: var(--white); font-size: 24px; flex-shrink: 0;
 }
 .include-title, h3.include-title { font-size: 18px; font-weight: 700; line-height: 1.25; margin: 0 0 10px; }
 .include-text { font-size: 15px; color: #4a4a4a; line-height: 1.6; }
@@ -432,7 +426,7 @@ footer { background: var(--black); color: var(--white); padding: 64px 24px 36px;
 .sticky-call { background: var(--black); color: var(--white); }
 .sticky-whatsapp { background: var(--black); color: var(--white); border-left: 1px solid #333; }
 .sticky-whatsapp .icon { font-size: 16px; }
-.sticky-contact { background: var(--accent); color: var(--black); }
+.sticky-contact { background: var(--white); color: var(--black); }
 
 /* ── BACK LINK ── */
 .back-link {
@@ -454,10 +448,10 @@ a.back-link { color: var(--muted); }
     display: none; align-self: center; margin-left: auto; flex-shrink: 0;
     font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 800;
     letter-spacing: 0.12em; text-transform: uppercase;
-    background: var(--accent); color: var(--black); border: 2px solid var(--accent);
+    background: var(--black); color: var(--white); border: 2px solid var(--black);
     padding: 11px 20px; transition: .2s;
 }
-.nav-cta:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.nav-cta:hover { background: transparent; color: var(--black); }
 
 /* ══════════════════════════════════════════════
    DESKTOP
@@ -862,7 +856,6 @@ nav.nav-overlay.scrolled {
 .steps li::before {
     content: counter(step);
     font-family: 'Barlow Condensed', sans-serif; font-size: 44px; font-weight: 800; line-height: 1;
-    color: var(--accent-dark);
 }
 .steps h3 { font-size: 18px; font-weight: 700; line-height: 1.25; margin: 10px 0 8px; }
 .steps p { font-size: 15px; line-height: 1.7; color: #3f3f3f; }
@@ -902,7 +895,6 @@ nav.nav-overlay.scrolled {
 .section-dark .section-lbl,
 .section-dark .section-lead,
 .section-dark .steps p { color: var(--muted-on-dark); }
-.section-dark .steps li { border-top-color: var(--accent); }
-.section-dark .steps li::before { color: var(--accent); }
+.section-dark .steps li { border-top-color: var(--white); }
 .section-dark .text-link { color: var(--white); }
 .steps-more { display: inline-block; margin-top: 40px; }
