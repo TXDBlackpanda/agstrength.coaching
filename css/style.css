@@ -335,18 +335,20 @@ h3.service-card-title {
 
 /* ── INCLUDES BOX ── */
 .includes-section { background: var(--off-white); padding: 60px 24px; }
-.includes-grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--light-gray); margin-top: 32px; }
+/* Leistungsumfang als abgerundete Karten nebeneinander. Fünf Karten: 3 + 2, vier Karten: 2 + 2, ab 1200px alle vier in einer Reihe */
+.includes-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
 .include-item {
-    background: var(--white); padding: 22px 24px;
-    display: flex; align-items: flex-start; gap: 16px;
+    background: var(--white); padding: 28px 24px;
+    border: 1px solid var(--light-gray); border-radius: 18px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
 }
 .include-icon {
-    width: 36px; height: 36px; background: var(--black);
+    width: 44px; height: 44px; background: var(--black); border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
-    color: var(--accent); font-size: 20px; flex-shrink: 0; margin-top: 2px;
+    color: var(--accent); font-size: 24px; flex-shrink: 0;
 }
-.include-title, h3.include-title { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
-.include-text { font-size: 13.5px; color: #4a4a4a; line-height: 1.6; }
+.include-title, h3.include-title { font-size: 18px; font-weight: 700; line-height: 1.25; margin: 0 0 10px; }
+.include-text { font-size: 15px; color: #4a4a4a; line-height: 1.6; }
 
 /* ── FAQ ── */
 .faq { background: var(--off-white); }
@@ -527,9 +529,9 @@ a.back-link { color: var(--muted); }
     .sub-hero-preise h1 { max-width: 16ch; }
     .sub-hero p { font-size: 17px; }
     .includes-section { padding: 112px var(--gutter); }
-    .includes-grid { grid-template-columns: 1fr 1fr; }
-    .include-item { padding: 30px 28px; }
-    .include-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .includes-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 48px; }
+    .include-item { grid-column: span 3; }
+    .includes-grid:has(> :nth-child(5)) .include-item:nth-child(-n+3) { grid-column: span 2; }
 
     /* Pricing */
     .pricing-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; align-items: stretch; margin-top: 56px; }
@@ -547,6 +549,8 @@ a.back-link { color: var(--muted); }
 }
 
 @media (min-width: 1200px) {
+    .includes-grid:not(:has(> :nth-child(5))) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .includes-grid:not(:has(> :nth-child(5))) .include-item { grid-column: auto; }
     .pricing-cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 }
 
@@ -889,24 +893,6 @@ nav.nav-overlay.scrolled {
 
 /* ── Einleitung unter einer Abschnittsüberschrift ── */
 .section-lead { max-width: 760px; margin-top: 20px; font-size: 16px; line-height: 1.7; color: #3f3f3f; }
-
-/* ── Leistungsumfang als Karten nebeneinander (Variante von .includes-grid) ── */
-.includes-grid-cards { gap: 16px; background: none; }
-.includes-grid-cards .include-item { flex-direction: column; padding: 28px 24px; }
-.includes-grid-cards .include-icon { width: 44px; height: 44px; font-size: 24px; margin-top: 0; }
-.includes-grid-cards h3.include-title { font-size: 18px; line-height: 1.25; margin-bottom: 10px; }
-.includes-grid-cards .include-text { font-size: 15px; }
-/* Fünf Karten: erst 3 + 2 über die volle Breite, ab 1200px alle in einer Reihe */
-@media (min-width: 900px) {
-    .includes-grid-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 48px; }
-    .includes-grid-cards .include-item { grid-column: span 2; }
-    .includes-grid-cards .include-item:nth-child(n+4) { grid-column: span 3; }
-}
-@media (min-width: 1200px) {
-    .includes-grid-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .includes-grid-cards .include-item,
-    .includes-grid-cards .include-item:nth-child(n+4) { grid-column: auto; padding: 28px 20px; }
-}
 
 /* ── Abschnitt mit hellgrauem Hintergrund ── */
 .section-alt { background: var(--off-white); }
