@@ -565,6 +565,14 @@ a.back-link { color: var(--muted); }
 /* ── Eigene Fotos: hellere Bilder, Verlauf statt Abdunkeln ── */
 .service-card-bg { filter: brightness(.85); }
 .service-card:hover .service-card-bg { filter: brightness(.75); }
+/* Online Coaching: Der Kopf beginnt im Foto bei rund 73 % der Kartenbreite. Der Ausschnitt
+   richtet sich deshalb nach der Breite (cqw = Innenbreite ohne Padding), max() verhindert eine Lücke am unteren Rand. */
+.service-card { container-type: inline-size; }
+.service-card-bg-oc {
+    background-image: url('/img/aaron-unterwegs.webp');
+    background-position: 50% 72%; /* für Browser ohne Container-Einheiten */
+    background-position: 50% max(28px - 73cqw, 100%);
+}
 .service-card::before {
     content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.45) 40%, rgba(0,0,0,0) 70%);
