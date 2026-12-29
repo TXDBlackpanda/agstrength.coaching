@@ -1,5 +1,9 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
+    /* Schriften: --font für alles, --font-logo nur für den Schriftzug im Logo */
+    --font: 'Mona Sans', system-ui, sans-serif;
+    --font-logo: 'Barlow Condensed', sans-serif;
+    --font-logo-sub: 'Barlow', sans-serif;
     --black: #0a0a0a;
     --white: #ffffff;
     --off-white: #f5f4f0;
@@ -10,7 +14,7 @@
 }
 html { scroll-behavior: smooth; }
 body {
-    font-family: 'Barlow', sans-serif;
+    font-family: var(--font);
     background: var(--off-white);
     color: var(--black);
     font-size: 16px;
@@ -66,11 +70,12 @@ nav {
 .logo-wrap:hover .logo-name, .logo-wrap:hover .logo-mark { opacity: 0.7; transition: opacity .15s; }
 .logo-mark { width: 44px; height: auto; flex-shrink: 0; display: block; color: var(--black); }
 .logo-name {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: var(--font-logo);
     font-size: 19px; font-weight: 800; letter-spacing: 0.1em;
     text-transform: uppercase; color: var(--black); line-height: 1.1;
 }
 .logo-sub {
+    font-family: var(--font-logo-sub);
     font-size: 9.5px; letter-spacing: 0.25em;
     font-weight: 400; display: block; color: var(--muted);
 }
@@ -83,9 +88,9 @@ nav {
 .nav-tabs::-webkit-scrollbar { display: none; }
 .nav-tab {
     padding: 0 18px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 13px; font-weight: 700;
-    letter-spacing: 0.12em; text-transform: uppercase;
+    font-family: var(--font);
+    font-size: 12.5px; font-weight: 500;
+    letter-spacing: 0; text-transform: uppercase;
     color: var(--muted); background: none; border: none; cursor: pointer;
     border-bottom: 2px solid transparent;
     transition: color .15s, border-color .15s;
@@ -102,7 +107,8 @@ nav {
 }
 .hamburger span { display: block; width: 26px; height: 2px; background: var(--black); }
 
-@media (max-width: 700px) {
+/* Die Menüpunkte passen erst ab 1024px nebeneinander, darunter gilt das Klappmenü */
+@media (max-width: 1023px) {
     .nav-tabs { display: none; }
     .hamburger { display: flex; }
 }
@@ -119,9 +125,9 @@ nav {
 body.menu-open { overflow: hidden; }
 .mobile-menu a, .mobile-menu button.menu-nav-btn {
     color: var(--white);
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(26px, 8.4vw, 38px); font-weight: 800; text-transform: uppercase;
-    letter-spacing: 0.03em;
+    font-family: var(--font);
+    font-size: clamp(17px, 5.8vw, 28px); font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0;
     padding: 14px 0; border-bottom: 1px solid #1f1f1f;
     display: block; width: 100%; text-align: left;
     background: none; border-left: none; border-right: none; border-top: none;
@@ -137,7 +143,7 @@ body.menu-open { overflow: hidden; }
     margin-top: 28px !important;
     background: var(--white) !important; color: var(--black) !important;
     text-align: center !important; padding: 18px !important;
-    font-size: 14px !important; letter-spacing: 0.12em;
+    font-size: 14px !important; letter-spacing: 0.02em;
     border: none !important;
 }
 
@@ -169,21 +175,21 @@ body.menu-open { overflow: hidden; }
     color: var(--white); max-width: 620px;
 }
 .hero h1 {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(36px, 11.2vw, 46px);
-    font-weight: 900; font-style: italic; text-transform: uppercase;
-    line-height: 1; margin-bottom: 22px; letter-spacing: 0.01em;
+    font-family: var(--font);
+    font-size: clamp(27px, 8.2vw, 34px);
+    font-weight: 500; text-transform: uppercase;
+    line-height: 1.12; margin-bottom: 22px; letter-spacing: -0.01em;
 }
 .hero h1 span { display: block; text-wrap: balance; }
-.hero p { font-size: 16px; line-height: 1.65; margin-bottom: 36px; font-weight: 300; }
+.hero p { font-size: 16px; line-height: 1.65; margin-bottom: 36px; font-weight: 400; }
 .hero-btns { display: flex; flex-direction: column; gap: 12px; }
 .hero-btns .btn { white-space: normal; }
 
 /* ── BUTTONS ── */
 .btn {
     display: inline-block; text-align: center;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 13.5px; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase;
+    font-family: var(--font);
+    font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: uppercase;
     padding: 17px 30px; transition: .2s; cursor: pointer; border: 2px solid;
 }
 .btn-white { background: var(--white); color: var(--black); border-color: var(--white); }
@@ -206,11 +212,11 @@ body.menu-open { overflow: hidden; }
     gap: 36px 20px; max-width: 640px; margin: 0 auto;
 }
 .stat-item { text-align: center; }
-.stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 62px; font-weight: 800; line-height: 1; }
-.stat-lbl { font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted-on-dark); font-weight: 500; margin-top: 6px; line-height: 1.5; }
+.stat-num { font-family: var(--font); font-size: 46px; font-weight: 500; line-height: 1.05; }
+.stat-lbl { font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-on-dark); font-weight: 500; margin-top: 6px; line-height: 1.5; }
 .location-strip {
     margin-top: 52px; border-top: 1px solid #1e1e1e; padding: 20px 0;
-    text-align: center; font-size: 10.5px; letter-spacing: 0.22em;
+    text-align: center; font-size: 10.5px; letter-spacing: 0.04em;
     text-transform: uppercase; color: var(--muted-on-dark);
 }
 
@@ -218,15 +224,15 @@ body.menu-open { overflow: hidden; }
 .section { padding: 80px 24px; }
 .section-lbl {
     display: flex; align-items: center; gap: 12px;
-    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
     color: var(--gray); margin-bottom: 14px; font-weight: 600;
 }
 .section-lbl::before { content: ''; display: block; width: 30px; height: 2px; background: currentColor; }
 .section-title,
 h2.section-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(34px, 8vw, 46px);
-    font-weight: 900; text-transform: uppercase; line-height: 1.0; letter-spacing: 0.01em;
+    font-family: var(--font);
+    font-size: clamp(20px, 6.6vw, 36px);
+    font-weight: 500; text-transform: uppercase; line-height: 1.12; letter-spacing: -0.01em;
     margin: 0;
 }
 
@@ -235,7 +241,7 @@ h2.section-title {
 .adv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--light-gray); margin-top: 40px; }
 .adv-card { background: var(--white); padding: 28px 22px; }
 .adv-num { font-size: 12px; color: var(--muted); margin-bottom: 10px; font-weight: 500; }
-.adv-title { hyphens: auto; overflow-wrap: break-word; font-size: 17px; font-weight: 700; margin-bottom: 8px; line-height: 1.2; }
+.adv-title { hyphens: auto; overflow-wrap: break-word; font-size: 17px; font-weight: 600; margin-bottom: 8px; line-height: 1.2; }
 .adv-text { font-size: 13.5px; color: #4a4a4a; line-height: 1.6; }
 
 /* ── SERVICE IMAGE CARDS ── */
@@ -257,14 +263,14 @@ h2.section-title {
 .service-card-content { position: relative; z-index: 2; color: var(--white); }
 .service-card-title,
 h3.service-card-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 28px; font-weight: 900; font-style: italic;
-    text-transform: uppercase; margin: 0 0 8px; letter-spacing: .01em;
+    font-family: var(--font);
+    font-size: 22px; font-weight: 500; line-height: 1.15;
+    text-transform: uppercase; margin: 0 0 8px;
 }
-.service-card-text { font-size: 14.5px; font-weight: 300; margin-bottom: 18px; line-height: 1.5; }
+.service-card-text { font-size: 14.5px; font-weight: 400; margin-bottom: 18px; line-height: 1.5; }
 .service-link {
-    color: var(--white); font-size: 11.5px; font-weight: 700;
-    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--white); font-size: 11.5px; font-weight: 600;
+    letter-spacing: 0.02em; text-transform: uppercase;
     border-bottom: 2px solid var(--white); padding-bottom: 2px;
 }
 .services-spacer { height: 40px; background: var(--off-white); }
@@ -284,24 +290,24 @@ h3.service-card-title {
 .featured-tag {
     position: absolute; top: -12px; left: 24px;
     background: var(--black); color: var(--white);
-    font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase;
     padding: 4px 12px;
 }
 .p-badge {
     font-size: 14px; color: var(--muted); margin-bottom: 6px; font-weight: 500;
 }
-.p-name, h3.p-name { font-size: 23px; font-weight: 700; margin: 0 0 14px; }
-.p-price { font-family: 'Barlow Condensed', sans-serif; font-size: 66px; font-weight: 800; line-height: 1; }
-.p-price span { font-family: 'Barlow', sans-serif; font-size: 17px; font-weight: 400; color: var(--muted); }
+.p-name, h3.p-name { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0 0 14px; }
+.p-price { font-family: var(--font); font-size: 50px; font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; }
+.p-price span { font-family: var(--font); font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
 .p-price .p-old {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 30px; font-weight: 600; color: var(--muted);
+    font-family: var(--font);
+    font-size: 23px; font-weight: 500; color: var(--muted);
     text-decoration: line-through; margin-right: 8px;
 }
 .p-save {
     display: inline-block; margin-top: 12px;
     background: var(--black); color: var(--white);
-    font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase;
     padding: 6px 12px;
 }
 .p-vat { font-size: 12.5px; color: var(--muted); margin: 8px 0 26px; }
@@ -323,12 +329,12 @@ h3.service-card-title {
 .sub-hero-bg { position: absolute; inset: 0; object-position: center; filter: brightness(.45); }
 .sub-hero-content { position: relative; z-index: 2; color: var(--white); }
 .sub-hero h1 {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(31px, calc(9vw - 5px), 49px);
-    font-weight: 900; font-style: italic; text-transform: uppercase;
-    line-height: 1.0; margin-bottom: 10px;
+    font-family: var(--font);
+    font-size: clamp(19px, calc(7vw - 3px), 37px);
+    font-weight: 500; text-transform: uppercase; letter-spacing: -0.01em;
+    line-height: 1.12; margin-bottom: 10px;
 }
-.sub-hero p { font-size: 15px; font-weight: 300; max-width: 480px; }
+.sub-hero p { font-size: 15px; font-weight: 400; max-width: 480px; }
 
 /* ── INCLUDES BOX ── */
 .includes-section { background: var(--off-white); padding: 60px 24px; }
@@ -344,7 +350,7 @@ h3.service-card-title {
     display: flex; align-items: center; justify-content: center;
     color: var(--white); font-size: 24px; flex-shrink: 0;
 }
-.include-title, h3.include-title { font-size: 18px; font-weight: 700; line-height: 1.25; margin: 0 0 10px; }
+.include-title, h3.include-title { font-size: 18px; font-weight: 600; line-height: 1.25; margin: 0 0 10px; }
 .include-text { font-size: 15px; color: #4a4a4a; line-height: 1.6; }
 
 /* ── FAQ ── */
@@ -355,7 +361,7 @@ h3.service-card-title {
     width: 100%; background: none; border: none;
     padding: 20px 0; display: flex; justify-content: space-between; align-items: center;
     cursor: pointer; text-align: left;
-    font-family: 'Barlow', sans-serif; font-size: 16px; font-weight: 600; color: var(--black);
+    font-family: var(--font); font-size: 16px; font-weight: 600; color: var(--black);
 }
 .faq-icon { font-size: 22px; font-weight: 300; color: var(--muted); margin-left: 16px; flex-shrink: 0; }
 .faq-a { display: none; padding: 0 0 20px; font-size: 14.5px; color: #4a4a4a; line-height: 1.75; }
@@ -372,10 +378,10 @@ h3.service-card-title {
 .contact-sec { background: var(--off-white); padding: 80px 24px; }
 .contact-form { margin-top: 40px; }
 .form-group { margin-bottom: 18px; }
-.form-group label { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; color: var(--black); }
+.form-group label { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 8px; color: var(--black); }
 .form-group input, .form-group textarea, .form-group select {
     width: 100%; padding: 13px 15px; border: 1px solid var(--light-gray);
-    background: var(--white); font-family: 'Barlow', sans-serif; font-size: 16px; color: var(--black); /* unter 16px zoomt iOS beim Antippen */
+    background: var(--white); font-family: var(--font); font-size: 16px; color: var(--black); /* unter 16px zoomt iOS beim Antippen */
     outline: none; appearance: none;
 }
 .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--black); }
@@ -386,8 +392,8 @@ h3.service-card-title {
 .form-submit {
     width: 100%; padding: 19px; background: transparent; color: var(--black);
     border: 2px solid var(--black); cursor: pointer;
-    font-family: 'Barlow Condensed', sans-serif; font-size: 13.5px; font-weight: 800;
-    letter-spacing: 0.13em; text-transform: uppercase; transition: .2s;
+    font-family: var(--font); font-size: 13px; font-weight: 600;
+    letter-spacing: 0; text-transform: uppercase; transition: .2s;
 }
 .form-submit:hover { background: var(--black); color: var(--white); }
 .form-success { display: none; background: #eaffea; border: 1px solid #a3e6a3; padding: 16px 20px; margin-bottom: 20px; font-size: 14.5px; color: #2a6e2a; }
@@ -404,10 +410,10 @@ h3.service-card-title {
 
 /* ── FOOTER ── */
 footer { background: var(--black); color: var(--white); padding: 64px 24px 36px; }
-.footer-logo { display: flex; align-items: center; gap: 14px; font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
+.footer-logo { display: flex; align-items: center; gap: 14px; font-family: var(--font-logo); font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
 .footer-desc { font-size: 13.5px; color: var(--muted-on-dark); line-height: 1.75; margin-bottom: 48px; }
 .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 24px; margin-bottom: 52px; }
-.footer-col-title { font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted-on-dark); font-weight: 600; margin-bottom: 14px; }
+.footer-col-title { font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-on-dark); font-weight: 600; margin-bottom: 14px; }
 .footer-col a, .footer-col p { display: block; color: #999; font-size: 14px; margin-bottom: 9px; line-height: 1.5; cursor: pointer; }
 .footer-col a:hover { color: var(--white); }
 .footer-bottom { border-top: 1px solid #181818; padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
@@ -426,8 +432,8 @@ footer { background: var(--black); color: var(--white); padding: 64px 24px 36px;
 }
 .sticky-bar a {
     display: flex; align-items: center; justify-content: center; gap: 7px; padding: 17px 6px;
-    font-family: 'Barlow Condensed', sans-serif; font-size: 13.5px; font-weight: 800;
-    letter-spacing: 0.08em; text-transform: uppercase;
+    font-family: var(--font); font-size: 13px; font-weight: 600;
+    letter-spacing: 0; text-transform: uppercase;
 }
 .sticky-call { background: var(--black); color: var(--white); }
 .sticky-whatsapp { background: var(--black); color: var(--white); border-left: 1px solid #333; }
@@ -437,7 +443,7 @@ footer { background: var(--black); color: var(--white); padding: 64px 24px 36px;
 /* ── BACK LINK ── */
 .back-link {
     display: inline-flex; align-items: center; gap: 8px;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
     text-transform: uppercase; color: var(--muted); cursor: pointer;
     padding: 16px 24px; border-bottom: 1px solid var(--light-gray);
     background: var(--white); width: 100%;
@@ -452,8 +458,8 @@ a.service-card { display: flex; color: inherit; }
 a.back-link { color: var(--muted); }
 .nav-cta {
     display: none; align-self: center; margin-left: auto; flex-shrink: 0;
-    font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 800;
-    letter-spacing: 0.12em; text-transform: uppercase;
+    font-family: var(--font); font-size: 12.5px; font-weight: 600;
+    letter-spacing: 0; text-transform: uppercase;
     background: var(--black); color: var(--white); border: 2px solid var(--black);
     padding: 11px 20px; transition: .2s;
 }
@@ -470,13 +476,13 @@ a.back-link { color: var(--muted); }
     /* Nav */
     .nav-top { padding: 0 var(--gutter); height: 72px; }
     .nav-tabs { flex: 0 1 auto; }
-    .nav-tab { padding: 0 20px; font-size: 13.5px; }
+    .nav-tab { padding: 0 14px; font-size: 12.5px; }
     .nav-cta { display: inline-block; }
 
     /* Hero */
     .hero { min-height: calc(100vh - 108px); max-height: 900px; align-items: center; padding: 96px var(--gutter); }
     .hero-content { max-width: 800px; }
-    .hero h1 { font-size: clamp(50px, 4.3vw, 62px); margin-bottom: 28px; }
+    .hero h1 { font-size: clamp(38px, 3.35vw, 48px); margin-bottom: 28px; }
     .hero p { font-size: 18px; max-width: 640px; margin-bottom: 40px; }
     .hero-btns { flex-direction: row; }
     .hero-btns .btn { padding: 18px 34px; }
@@ -484,12 +490,12 @@ a.back-link { color: var(--muted); }
     /* Stats */
     .stats { padding: 72px var(--gutter) 0; }
     .stats-grid { grid-template-columns: repeat(4, 1fr); max-width: none; gap: 20px; }
-    .stat-num { font-size: 72px; }
+    .stat-num { font-size: 54px; }
     .location-strip { margin-top: 64px; }
 
     /* Sections */
     .section { padding: 112px var(--gutter); }
-    .section-title, h2.section-title { font-size: clamp(46px, 4.4vw, 60px); }
+    .section-title, h2.section-title { font-size: clamp(34px, 3.3vw, 46px); }
 
     /* Advantages */
     .adv-grid { grid-template-columns: repeat(4, 1fr); margin-top: 52px; }
@@ -525,7 +531,7 @@ a.back-link { color: var(--muted); }
     /* Subpages */
     a.back-link { padding: 16px var(--gutter); }
     .sub-hero { min-height: 460px; height: auto; padding: 64px var(--gutter); }
-    .sub-hero h1 { font-size: 50px; }
+    .sub-hero h1 { font-size: 38px; }
     .sub-hero-preise h1 { max-width: 16ch; }
     .sub-hero p { font-size: 17px; }
     .includes-section { padding: 112px var(--gutter); }
@@ -538,8 +544,8 @@ a.back-link { color: var(--muted); }
     .pricing-cards:has(> .pricing-card:only-child) { max-width: 520px; margin-left: auto; margin-right: auto; }
     .pricing-card { display: flex; flex-direction: column; padding: 40px 28px; }
     .pricing-card .p-features { flex: 1; }
-    .p-price { font-size: 56px; }
-    .p-price .p-old { font-size: 26px; }
+    .p-price { font-size: 42px; }
+    .p-price .p-old { font-size: 20px; }
     .pricing-note { margin-top: 36px; }
 
     /* Footer */
@@ -678,7 +684,7 @@ nav.nav-overlay.scrolled {
 .booking-consent p a { color: inherit; text-decoration: underline; }
 .booking-ext { font-size: 13px; font-weight: 600; color: var(--black); text-decoration: underline; }
 .booking-load { cursor: pointer; font-family: inherit; }
-.contact-or { max-width: 760px; margin: 48px 0 0; display: flex; align-items: center; gap: 16px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.contact-or { max-width: 760px; margin: 48px 0 0; display: flex; align-items: center; gap: 16px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .contact-or::before, .contact-or::after { content: ""; flex: 1; min-width: 24px; height: 1px; background: #dcdad4; }
 .contact-or + .contact-form { margin-top: 28px; }
 .contact-direct { max-width: 760px; margin: 28px auto 0; text-align: center; }
@@ -706,11 +712,11 @@ nav.nav-overlay.scrolled {
 /* Erfahrung auf einen Blick */
 .facts { background: var(--black); color: var(--white); padding: 34px 24px; }
 .facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 20px; }
-.facts strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.1; text-transform: uppercase; }
+.facts strong { display: block; font-family: var(--font); font-weight: 500; font-size: 20px; line-height: 1.15; text-transform: uppercase; }
 .facts span { display: block; margin-top: 5px; font-size: 15px; color: #c4c4c4; }
 .service-price { font-weight: 600; font-size: 18px; margin-bottom: 14px; }
 .service-price small { font-weight: 400; font-size: 14px; }
-@media (min-width: 900px) { .facts { padding: 40px var(--gutter); } .facts ul { grid-template-columns: repeat(4, 1fr); } .facts strong { font-size: 30px; } }
+@media (min-width: 900px) { .facts { padding: 40px var(--gutter); } .facts ul { grid-template-columns: repeat(4, 1fr); } .facts strong { font-size: 23px; } }
 @media (min-width: 1100px) { .facts ul { grid-template-columns: repeat(4, auto); justify-content: space-between; } .facts strong { white-space: nowrap; } }
 
 /* ── Google-Bewertungen ── */
@@ -722,10 +728,10 @@ nav.nav-overlay.scrolled {
 .page-404 { min-height: calc(100vh - 62px); display: flex; align-items: center; padding: 80px 24px; background: var(--off-white); }
 .page-404-inner { max-width: 640px; }
 .page-404 h1 {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(38px, 9vw, 58px);
-    font-weight: 900; font-style: italic; text-transform: uppercase;
-    line-height: 1.0; margin: 0 0 18px;
+    font-family: var(--font);
+    font-size: clamp(28px, 7vw, 44px);
+    font-weight: 500; text-transform: uppercase; letter-spacing: -0.01em;
+    line-height: 1.12; margin: 0 0 18px;
 }
 .page-404 p { font-size: 16px; line-height: 1.75; color: #3f3f3f; margin-bottom: 28px; }
 .page-404-btns { display: flex; flex-direction: column; gap: 12px; }
@@ -737,10 +743,10 @@ nav.nav-overlay.scrolled {
 }
 
 /* ── Vier Nav-Tabs inkl. Preise ── */
-@media (min-width: 701px) and (max-width: 1099px) {
-    .logo-wrap { padding-right: 14px; }
-    .nav-tab { padding: 0 10px; font-size: 12px; letter-spacing: 0.08em; }
-    .nav-cta { padding: 10px 14px; font-size: 12px; letter-spacing: 0.08em; }
+@media (min-width: 1024px) and (max-width: 1239px) {
+    .logo-wrap { padding-right: 12px; }
+    .nav-tab { padding: 0 6px; font-size: 11px; }
+    .nav-cta { padding: 10px 12px; font-size: 11px; }
 }
 
 /* ── Preise-Seite und lokale Abschnitte ── */
@@ -759,9 +765,9 @@ nav.nav-overlay.scrolled {
 .pricing-card .p-more {
     display: inline-block;
     margin: -8px 0 22px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0;
     text-transform: uppercase;
     color: var(--black);
     border-bottom: 2px solid var(--black);
@@ -780,7 +786,7 @@ nav.nav-overlay.scrolled {
 .decision-card { background: var(--off-white); padding: 26px 22px; }
 .decision-card h3 {
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 600;
     margin: 0 0 10px;
     line-height: 1.25;
 }
@@ -792,15 +798,15 @@ nav.nav-overlay.scrolled {
 }
 .decision-card a {
     font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
     color: var(--black);
     border-bottom: 2px solid var(--black);
     padding-bottom: 2px;
 }
 .local-sec { background: var(--white); }
-.local-sec .section-title { max-width: 16em; }
+.local-sec .section-title { max-width: 20em; }
 .local-sec .local-body { max-width: 760px; margin-top: 28px; }
 .local-sec p {
     font-size: 15.5px;
@@ -850,15 +856,15 @@ nav.nav-overlay.scrolled {
 /* Rückenpose: Der linke Bildrand läuft im Foto selbst in Schwarz aus, deshalb am Desktop kein zusätzlicher Verlauf */
 .sub-hero-about .sub-hero-bg { object-position: 32% 0; filter: none; }
 .text-link { color: var(--black); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.sub-hero.sub-hero-about h1 { max-width: 8em; }
+.sub-hero.sub-hero-about h1 { max-width: 12em; }
 .about-figure figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .steps { list-style: none; counter-reset: step; display: grid; gap: 32px; margin-top: 36px; }
 .steps li { counter-increment: step; border-top: 2px solid var(--black); padding-top: 18px; }
 .steps li::before {
     content: counter(step);
-    font-family: 'Barlow Condensed', sans-serif; font-size: 44px; font-weight: 800; line-height: 1;
+    font-family: var(--font); font-size: 34px; font-weight: 500; line-height: 1.1;
 }
-.steps h3 { font-size: 18px; font-weight: 700; line-height: 1.25; margin: 10px 0 8px; }
+.steps h3 { font-size: 18px; font-weight: 600; line-height: 1.25; margin: 10px 0 8px; }
 .steps p { font-size: 15px; line-height: 1.7; color: #3f3f3f; }
 .profile { max-width: 860px; margin-top: 32px; border-top: 1px solid var(--light-gray); }
 .profile > div { padding: 16px 0; border-bottom: 1px solid var(--light-gray); }
@@ -874,16 +880,24 @@ nav.nav-overlay.scrolled {
     .profile dt { margin: 0; line-height: 1.9; }
 }
 
-/* ── Menü mit fünf Einträgen: schmale Desktops und Tablets ── */
-@media (min-width: 900px) and (max-width: 1023px) {
-    .nav-top { padding: 0 24px; }
-    .logo-wrap { padding-right: 12px; }
-    .nav-tab { padding: 0 7px; font-size: 12.5px; letter-spacing: 0.05em; }
-    .nav-cta { padding: 11px 14px; font-size: 12px; letter-spacing: 0.08em; }
+/* ── Schmale Desktops: Überschrift bleibt neben dem Gesicht ── */
+@media (min-width: 900px) and (max-width: 1239px) {
+    .hero h1 { max-width: 50vw; font-size: 34px; }
+    .hero p { max-width: 50vw; }
 }
-@media (min-width: 701px) and (max-width: 899px) {
-    .logo-wrap { padding-right: 12px; }
-    .nav-tab { padding: 0 7px; letter-spacing: 0.08em; }
+
+/* ── Klappmenü neben dem Erstgespräch-Knopf ── */
+@media (min-width: 900px) and (max-width: 1023px) {
+    .nav-cta + .hamburger { margin-left: 20px; }
+}
+
+/* ── Sehr schmale Handys: lange Wörter passen in die Zeile ── */
+@media (max-width: 359px) {
+    .sticky-bar a { padding: 17px 4px; gap: 5px; font-size: 11px; }
+    .facts strong { font-size: 16px; }
+    .p-name, h3.p-name { font-size: 18px; }
+    .service-card-title, h3.service-card-title { font-size: 19px; }
+    .footer-grid { grid-template-columns: 1fr; }
 }
 
 /* ── Einleitung unter einer Abschnittsüberschrift ── */
@@ -932,7 +946,7 @@ main:focus { outline: none; }
     padding: 26px 24px; transition: border-color .15s;
 }
 .topic-card:hover { border-color: var(--black); }
-.topic-card h3 { font-size: 20px; font-weight: 700; line-height: 1.25; margin-bottom: 8px; }
+.topic-card h3 { font-size: 20px; font-weight: 600; line-height: 1.25; margin-bottom: 8px; }
 .topic-card p { font-size: 15px; line-height: 1.6; color: #3f3f3f; margin-bottom: 16px; }
 .topic-card-link { font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -982,7 +996,7 @@ main:has(> .contact-dark:last-child) + footer { border-top: 1px solid #262626; }
 
 /* ── Unterseiten ohne doppelte Fotos ── */
 .sub-hero-geraet .sub-hero-bg { object-position: 50% 62%; }
-.sub-hero-geraet h1 { max-width: 12em; text-wrap: balance; }
+.sub-hero-geraet h1 { max-width: 15.6em; text-wrap: balance; }
 .sub-hero.sub-hero-plain { background: var(--black); min-height: 200px; }
 .about-text { max-width: 760px; }
 .contact-sec:not(.contact-dark) .booking-lead { margin-bottom: 28px; }
