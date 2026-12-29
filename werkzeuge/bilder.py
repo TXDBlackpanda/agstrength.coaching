@@ -16,7 +16,7 @@ BILDER = {
     "aaron-unterwegs.jpg": (640, 960),
     "training-kettlebell.jpg": (640, 960, 1280),
     "training-medizinball.jpg": (640, 960),
-    "ernaehrung-bowl.webp": (640,),
+    "ernaehrung-bowl.webp": (640, 800),
 }
 
 for quelle, breiten in BILDER.items():
