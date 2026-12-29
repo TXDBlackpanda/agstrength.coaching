@@ -113,8 +113,10 @@ nav {
     background: var(--black); color: var(--white);
     z-index: 1000; padding: 72px 40px 40px;
     flex-direction: column; gap: 0;
+    overflow-y: auto; overscroll-behavior: contain;
 }
 .mobile-menu.open { display: flex; }
+body.menu-open { overflow: hidden; }
 .mobile-menu a, .mobile-menu button.menu-nav-btn {
     color: var(--white);
     font-family: 'Barlow Condensed', sans-serif;
@@ -127,7 +129,7 @@ nav {
 }
 .mobile-menu a:last-child, .mobile-menu button.menu-nav-btn:last-of-type { border-bottom: none; }
 .menu-close {
-    position: absolute; top: 18px; right: 24px;
+    position: absolute; top: 11px; right: 14px; width: 44px; height: 44px;
     background: none; border: none;
     color: var(--white); font-size: 30px; cursor: pointer; line-height: 1;
 }
@@ -374,10 +376,13 @@ h3.service-card-title {
 .form-group label { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; color: var(--black); }
 .form-group input, .form-group textarea, .form-group select {
     width: 100%; padding: 13px 15px; border: 1px solid var(--light-gray);
-    background: var(--white); font-family: 'Barlow', sans-serif; font-size: 15px; color: var(--black);
+    background: var(--white); font-family: 'Barlow', sans-serif; font-size: 16px; color: var(--black); /* unter 16px zoomt iOS beim Antippen */
     outline: none; appearance: none;
 }
 .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--black); }
+.form-group input[aria-invalid="true"] { border-color: #b3261e; }
+.field-error { margin-top: 6px; font-size: 14px; line-height: 1.5; color: #b3261e; }
+.form-success:focus, .form-error:focus, .booking-loading:focus { outline: none; }
 .form-group textarea { height: 130px; resize: vertical; }
 .form-submit {
     width: 100%; padding: 19px; background: transparent; color: var(--black);
@@ -691,6 +696,8 @@ nav.nav-overlay.scrolled {
 @media (min-width: 900px) { .booking-frame iframe { height: 720px; } }
 .booking-frame.is-loaded { background: var(--white); min-height: 520px; padding: 8px 0; overflow: hidden; }
 .booking-loading { padding: 60px 24px; text-align: center; font-size: 13px; color: var(--muted); letter-spacing: 0.08em; }
+.booking-loading p { margin-bottom: 14px; }
+.booking-loading a { color: inherit; font-weight: 600; text-decoration: underline; }
 .booking-loading:has(+ cal-inline[loading="done"]) { display: none; }
 @media (min-width: 900px) { .booking { max-width: 1100px; } .booking-head { max-width: 760px; } }
 
@@ -899,3 +906,25 @@ nav.nav-overlay.scrolled {
 .section-dark .steps li { border-top-color: var(--white); }
 .section-dark .text-link { color: var(--white); }
 .steps-more { display: inline-block; margin-top: 40px; }
+
+/* ── Sprunglink zum Inhalt (nur mit Tastatur sichtbar) ── */
+.skip-link {
+    position: absolute; left: 12px; top: -100px; z-index: 1100;
+    padding: 12px 18px; background: var(--white); color: var(--black); font-weight: 600;
+}
+.skip-link:focus { top: 12px; }
+main:focus { outline: none; }
+
+/* ── Größere Klickflächen für kleine Links, ohne sichtbare Änderung ── */
+.footer-col a, .footer-bottom a, .contact-direct-links a, .booking-ext, .decision-card a, .p-more, .steps-more { position: relative; }
+.footer-col a::after, .footer-bottom a::after, .contact-direct-links a::after, .booking-ext::after,
+.decision-card a::after, .p-more::after, .steps-more::after { content: ''; position: absolute; inset: -8px 0; }
+.footer-col a::after, .contact-direct-links a::after { inset: -4px 0; }
+.footer-bottom a::after { inset: -12px -6px; }
+
+/* ── Systemeinstellung „Bewegung reduzieren“ ── */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    .service-card:hover .service-card-bg { transform: none; }
+}

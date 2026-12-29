@@ -30,7 +30,7 @@
     <link rel="preload" href="/fonts/barlow-condensed-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/barlow-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css">
-    <link rel="stylesheet" href="/css/style.css?v=21">
+    <link rel="stylesheet" href="/css/style.css?v=22">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -138,6 +138,8 @@
 </head>
 <body>
 
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
 <!-- NAVIGATION -->
 <nav id="mainNav">
     <div class="nav-top">
@@ -163,8 +165,8 @@
 </nav>
 
 <!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-    <button class="menu-close" onclick="closeMenu()" aria-label="Schließen">✕</button>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menü">
+    <button type="button" class="menu-close" onclick="closeMenu(true)" aria-label="Schließen">✕</button>
     <a href="/">Start</a>
     <a href="/personal-training/">Personal Training</a>
     <a href="/online-coaching/">Online Coaching</a>
@@ -175,7 +177,7 @@
     <a href="#termin" onclick="closeMenu()" class="menu-cta">Erstgespräch vereinbaren</a>
 </div>
 
-<main>
+<main id="inhalt" tabindex="-1">
 <a class="back-link" href="/">← Zurück zur Startseite</a>
 
 <div class="sub-hero sub-hero-oc">
@@ -324,10 +326,10 @@
         <input type="hidden" name="from_name" value="agstrength.de">
         <input type="hidden" name="seite" value="Online Coaching">
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="form-success" hidden>Vielen Dank! Ich melde mich so schnell wie möglich bei dir. 💪</div>
-        <div class="form-error" hidden>Das hat leider nicht geklappt. Schreib mir bitte direkt per <a href="https://wa.me/491782321256" target="_blank" rel="noopener">WhatsApp</a> oder an <a href="mailto:kontakt@agstrength.de">kontakt@agstrength.de</a>.</div>
-        <div class="form-group"><label for="name">Name *</label><input id="name" type="text" name="name" autocomplete="name" placeholder="Dein Name" required></div>
-        <div class="form-group"><label for="email">E-Mail *</label><input id="email" type="email" name="email" autocomplete="email" placeholder="deine@email.de" required></div>
+        <div class="form-success" tabindex="-1" hidden>Vielen Dank! Ich melde mich so schnell wie möglich bei dir. 💪</div>
+        <div class="form-error" tabindex="-1" hidden>Das hat leider nicht geklappt. Schreib mir bitte direkt per <a href="https://wa.me/491782321256" target="_blank" rel="noopener">WhatsApp</a> oder an <a href="mailto:kontakt@agstrength.de">kontakt@agstrength.de</a>.</div>
+        <div class="form-group"><label for="name">Name *</label><input id="name" type="text" name="name" autocomplete="name" placeholder="Dein Name" required aria-describedby="name-fehler"><p class="field-error" id="name-fehler" hidden></p></div>
+        <div class="form-group"><label for="email">E-Mail *</label><input id="email" type="email" name="email" autocomplete="email" placeholder="deine@email.de" required aria-describedby="email-fehler"><p class="field-error" id="email-fehler" hidden></p></div>
         <div class="form-group"><label for="telefon">Telefon</label><input id="telefon" type="tel" name="telefon" autocomplete="tel" placeholder="+49 ..."></div>
         <div class="form-group">
             <label for="paket">Gewünschtes Paket</label>
@@ -404,6 +406,6 @@
     <a href="#termin" class="sticky-contact">Erstgespräch</a>
 </div>
 
-<script src="/js/main.js?v=9"></script>
+<script src="/js/main.js?v=10"></script>
 </body>
 </html>
