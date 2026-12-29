@@ -833,3 +833,42 @@ nav.nav-overlay.scrolled {
 @media (min-width: 1200px) {
     .pricing-cards.pricing-cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* ── Über mich ── */
+.sub-hero-about { min-height: 480px; }
+.sub-hero-about .sub-hero-bg { background-position: 50% 100%; }
+.text-link { color: var(--black); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.sub-hero.sub-hero-about h1 { max-width: 8em; }
+.about-figure figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.steps { list-style: none; counter-reset: step; display: grid; gap: 32px; margin-top: 36px; }
+.steps li { counter-increment: step; border-top: 2px solid var(--black); padding-top: 18px; }
+.steps li::before {
+    content: counter(step);
+    font-family: 'Barlow Condensed', sans-serif; font-size: 44px; font-weight: 800; line-height: 1;
+}
+.steps h3 { font-size: 18px; font-weight: 700; line-height: 1.25; margin: 10px 0 8px; }
+.steps p { font-size: 15px; line-height: 1.7; color: #3f3f3f; }
+.profile { max-width: 860px; margin-top: 32px; border-top: 1px solid var(--light-gray); }
+.profile > div { padding: 16px 0; border-bottom: 1px solid var(--light-gray); }
+.profile dt { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.profile dd { font-size: 15.5px; line-height: 1.6; overflow-wrap: anywhere; }
+@media (min-width: 900px) {
+    .sub-hero-about { min-height: 460px; }
+    .sub-hero-about .sub-hero-bg { background-position: 50% 42%; }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 52px; }
+    .profile { margin-top: 44px; }
+    .profile > div { display: grid; grid-template-columns: 200px 1fr; gap: 24px; }
+    .profile dt { margin: 0; line-height: 1.9; }
+}
+
+/* ── Menü mit fünf Einträgen: schmale Desktops und Tablets ── */
+@media (min-width: 900px) and (max-width: 1023px) {
+    .nav-top { padding: 0 24px; }
+    .logo-wrap { padding-right: 12px; }
+    .nav-tab { padding: 0 7px; font-size: 12.5px; letter-spacing: 0.05em; }
+    .nav-cta { padding: 11px 14px; font-size: 12px; letter-spacing: 0.08em; }
+}
+@media (min-width: 701px) and (max-width: 899px) {
+    .logo-wrap { padding-right: 12px; }
+    .nav-tab { padding: 0 7px; letter-spacing: 0.08em; }
+}
