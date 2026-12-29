@@ -872,3 +872,6 @@ nav.nav-overlay.scrolled {
     .logo-wrap { padding-right: 12px; }
     .nav-tab { padding: 0 7px; letter-spacing: 0.08em; }
 }
+
+/* ── Einleitung unter einer Abschnittsüberschrift ── */
+.section-lead { max-width: 760px; margin-top: 20px; font-size: 16px; line-height: 1.7; color: #3f3f3f; }
