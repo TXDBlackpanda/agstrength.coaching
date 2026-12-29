@@ -285,11 +285,11 @@ h3.service-card-title {
     padding: 4px 12px;
 }
 .p-badge {
-    display: flex; align-items: center; gap: 10px;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
     font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase;
-    color: var(--muted); margin-bottom: 14px; font-weight: 600;
+    color: var(--muted); margin-bottom: 14px; font-weight: 600; line-height: 1.45;
 }
-.p-badge::before { content: ''; display: block; width: 22px; height: 2px; background: currentColor; }
+.p-badge::before { content: ''; display: block; width: 22px; height: 2px; background: currentColor; flex-shrink: 0; }
 .p-name, h3.p-name { font-size: 21px; font-weight: 700; margin: 0 0 18px; }
 .p-price { font-family: 'Barlow Condensed', sans-serif; font-size: 66px; font-weight: 800; line-height: 1; }
 .p-price span { font-family: 'Barlow', sans-serif; font-size: 17px; font-weight: 400; color: var(--muted); }
@@ -703,7 +703,8 @@ nav.nav-overlay.scrolled {
 
 /* ── Google-Bewertungen ── */
 .reviews { background: var(--white); }
-.reviews-text { max-width: 640px; margin: 22px 0 28px; font-size: 15.5px; line-height: 1.75; color: #3f3f3f; }
+.reviews-text { max-width: 640px; margin: 22px 0 12px; font-size: 15.5px; line-height: 1.75; color: #3f3f3f; }
+.reviews-note { max-width: 640px; margin: 0 0 28px; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
 .reviews .btn { display: inline-block; }
 
 /* ── 404 ── */
@@ -812,8 +813,18 @@ nav.nav-overlay.scrolled {
     font-weight: 600;
     letter-spacing: 0.04em;
 }
+.vat-note {
+    margin-top: 22px;
+    padding: 0 24px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #3f3f3f;
+    font-weight: 600;
+}
+.legal-note { font-size: 13.5px; line-height: 1.7; color: var(--muted); margin: 0 0 22px; }
+.includes-note { margin-top: 28px; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
 .price-link-row {
-    margin-top: 28px;
+    margin-top: 16px;
     padding: 8px 24px 0;
     font-size: 15px;
     line-height: 1.7;
@@ -823,7 +834,9 @@ nav.nav-overlay.scrolled {
 .sub-hero-preise .sub-hero-bg { background-position: 50% 42%; }
 @media (min-width: 900px) {
     .page-intro { padding: 72px var(--gutter) 8px; }
+    #leistungen .vat-note,
     #leistungen .price-link-row { padding-left: var(--gutter); padding-right: var(--gutter); }
+    .includes-section .includes-note { padding: 0; }
     .page-intro p { font-size: 17px; }
     .decision-grid { grid-template-columns: 1fr 1fr; margin-top: 48px; }
     .decision-card { padding: 32px 28px; }
