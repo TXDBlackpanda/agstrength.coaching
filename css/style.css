@@ -883,3 +883,21 @@ nav.nav-overlay.scrolled {
 
 /* ── Einleitung unter einer Abschnittsüberschrift ── */
 .section-lead { max-width: 760px; margin-top: 20px; font-size: 16px; line-height: 1.7; color: #3f3f3f; }
+
+/* ── Leistungsumfang als Karten nebeneinander (Variante von .includes-grid) ── */
+.includes-grid-cards { gap: 16px; background: none; }
+.includes-grid-cards .include-item { flex-direction: column; padding: 28px 24px; }
+.includes-grid-cards .include-icon { width: 44px; height: 44px; font-size: 20px; margin-top: 0; }
+.includes-grid-cards h3.include-title { font-size: 18px; line-height: 1.25; margin-bottom: 10px; }
+.includes-grid-cards .include-text { font-size: 15px; }
+/* Fünf Karten: erst 3 + 2 über die volle Breite, ab 1200px alle in einer Reihe */
+@media (min-width: 900px) {
+    .includes-grid-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 48px; }
+    .includes-grid-cards .include-item { grid-column: span 2; }
+    .includes-grid-cards .include-item:nth-child(n+4) { grid-column: span 3; }
+}
+@media (min-width: 1200px) {
+    .includes-grid-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .includes-grid-cards .include-item,
+    .includes-grid-cards .include-item:nth-child(n+4) { grid-column: auto; padding: 28px 20px; }
+}
