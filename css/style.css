@@ -901,3 +901,6 @@ nav.nav-overlay.scrolled {
     .includes-grid-cards .include-item,
     .includes-grid-cards .include-item:nth-child(n+4) { grid-column: auto; padding: 28px 20px; }
 }
+
+/* ── Abschnitt mit hellgrauem Hintergrund ── */
+.section-alt { background: var(--off-white); }
