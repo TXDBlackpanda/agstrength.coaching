@@ -855,11 +855,10 @@ nav.nav-overlay.scrolled {
 
 /* ── Über mich ── */
 .sub-hero-about { min-height: 480px; }
-.sub-hero-about .sub-hero-bg { object-position: 50% 100%; }
+/* Rückenpose: Der linke Bildrand läuft im Foto selbst in Schwarz aus, deshalb am Desktop kein zusätzlicher Verlauf */
+.sub-hero-about .sub-hero-bg { object-position: 32% 0; filter: none; }
 .text-link { color: var(--black); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .sub-hero.sub-hero-about h1 { max-width: 8em; }
-.story-figure { max-width: 520px; margin-top: 32px; }
-.story-figure img { display: block; width: 100%; height: auto; }
 .about-figure figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .steps { list-style: none; counter-reset: step; display: grid; gap: 32px; margin-top: 36px; }
 .steps li { counter-increment: step; border-top: 2px solid var(--black); padding-top: 18px; }
@@ -874,10 +873,9 @@ nav.nav-overlay.scrolled {
 .profile dt { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
 .profile dd { font-size: 15.5px; line-height: 1.6; overflow-wrap: anywhere; }
 @media (min-width: 900px) {
-    .sub-hero-about { min-height: 460px; }
-    .sub-hero-about .sub-hero-bg { object-position: 50% 42%; }
-    .story-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 64px; align-items: center; }
-    .story-figure { margin-top: 0; }
+    .sub-hero-about { min-height: max(460px, 27vw); }
+    .sub-hero-about .sub-hero-bg { object-position: 50% 0; }
+    .sub-hero-about::before { content: none; }
     .steps { grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 52px; }
     .profile { margin-top: 44px; }
     .profile > div { display: grid; grid-template-columns: 200px 1fr; gap: 24px; }

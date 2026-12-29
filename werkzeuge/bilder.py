@@ -14,7 +14,7 @@ BILDER = {
     "hero-aaron.jpg": (640, 960, 1280),
     "aaron-kettlebell-stand.jpg": (640, 960),
     "aaron-unterwegs.jpg": (640, 960),
-    "aaron-rueckenpose.jpg": (640,),
+    "aaron-rueckenpose.jpg": (800,),
     "training-kettlebell.jpg": (640, 960, 1280),
     "training-medizinball.jpg": (640, 960),
     "ernaehrung-bowl.webp": (640, 800),
